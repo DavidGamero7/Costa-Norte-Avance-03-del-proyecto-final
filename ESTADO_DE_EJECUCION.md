@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 7: integración completa con la API completada.**
+**Migración Angular - Fase 8: pruebas esenciales y validación técnica completadas.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 8 - pruebas y validación visual.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 9 - build e integración de despliegue.
 
 ## Fase 2 completada
 
@@ -142,3 +142,10 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 8
 - Una respuesta no autorizada fuera del login elimina la sesión y dirige de forma segura al acceso de Costa Norte.
 - La URL del backend continúa definida por ambiente, sin rutas dispersas en las pantallas.
 - El build de producción de Angular finalizó correctamente.
+
+## Migración Angular - Fase 8 completada
+
+- Se ejecutaron las pruebas unitarias de Angular sin modo de observación: 3 archivos y 5 pruebas aprobadas.
+- Se validaron los permisos declarados para operación y administración, además del manejo controlado de mensajes de error de la API.
+- La compilación de producción fue aprobada durante la Fase 7 y se mantiene como validación técnica vigente.
+- La revisión visual automatizada no pudo ejecutarse porque el navegador local está deshabilitado en este entorno; queda como comprobación manual breve antes de la entrega, sin afectar la base de datos ni el código.
