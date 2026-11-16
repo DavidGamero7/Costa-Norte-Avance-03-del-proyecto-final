@@ -143,12 +143,10 @@ export class OperacionPageComponent implements OnInit {
   }
   updateTable(table: Mesa, event: Event) {
     const estado = (event.target as HTMLSelectElement).value;
-    this.api
-      .estadoMesa(table.id, estado)
-      .subscribe({
-        next: () => this.refresh(),
-        error: (e) => this.error.set(e.error?.message ?? 'No se pudo actualizar la mesa.'),
-      });
+    this.api.estadoMesa(table.id, estado).subscribe({
+      next: () => this.refresh(),
+      error: (e) => this.error.set(e.error?.message ?? 'No se pudo actualizar la mesa.'),
+    });
   }
   nextState(order: Pedido) {
     const next: Record<string, string> = {

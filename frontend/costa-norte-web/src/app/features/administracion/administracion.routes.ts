@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
-import { FeaturePlaceholderComponent } from '../../shared/components/feature-placeholder/feature-placeholder.component';
+import { AdministracionPageComponent } from './pages/administracion-page.component';
 
 export const ADMINISTRACION_ROUTES: Routes = [
-  { path: 'personal', component: FeaturePlaceholderComponent, data: { title: 'Mozos y personal' } },
+  { path: 'personal', component: AdministracionPageComponent, data: { screen: 'personal' } },
   {
     path: 'productos',
-    component: FeaturePlaceholderComponent,
-    data: { title: 'Productos y categorías' },
+    component: AdministracionPageComponent,
+    data: { screen: 'productos' },
   },
-  { path: 'caja', component: FeaturePlaceholderComponent, data: { title: 'Caja y movimientos' } },
+  { path: 'caja', component: AdministracionPageComponent, data: { screen: 'caja' } },
   {
     path: 'usuarios',
-    component: FeaturePlaceholderComponent,
-    data: { title: 'Usuarios y actividad' },
+    component: AdministracionPageComponent,
+    data: { screen: 'usuarios' },
   },
 ];

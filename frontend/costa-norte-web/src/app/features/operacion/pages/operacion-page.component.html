@@ -76,8 +76,10 @@
           <div class="cart-items">
             @for (item of cart(); track item.producto.id) {
               <div>
-                <span>{{ item.producto.nombre }}</span
-                ><button (click)="changeQuantity(item.producto.id, -1)">−</button
+                <span>{{ item.producto.nombre }}</span><button
+                  (click)="changeQuantity(item.producto.id, -1)"
+                >
+                  −</button
                 ><b>{{ item.cantidad }}</b
                 ><button (click)="changeQuantity(item.producto.id, 1)">+</button
                 ><strong>{{

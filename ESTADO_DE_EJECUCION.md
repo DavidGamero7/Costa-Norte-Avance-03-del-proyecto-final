@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 5: operación diaria completada.**
+**Migración Angular - Fase 6: administración completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 6 - administración.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 7 - integración y consistencia final de API.
 
 ## Fase 2 completada
 
@@ -123,4 +123,13 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 6
 - Se crearon guards de autenticación, perfil operativo, administrador, visitante y una pantalla de acceso restringido.
 - Sidebar y cabecera muestran la identidad de la sesión y ocultan administración para roles no administradores.
 - El formulario muestra validaciones, credenciales inválidas, falta de conexión y redirección segura tras login.
+- El build de producción de Angular finalizó correctamente.
+
+## Migración Angular - Fase 6 completada
+
+- Se conectaron las vistas administrativas de Angular con las rutas reales de mozos, productos, categorías, caja, movimientos, usuarios y auditoría.
+- Personal permite registrar integrantes y consultar su disponibilidad; Carta permite crear productos usando categorías existentes.
+- Caja permite abrir turno, registrar ingresos o egresos, consultar el arqueo y cerrar turno sin enviar una identidad desde el navegador.
+- Usuarios y actividad expone únicamente consulta de perfiles y auditoría; los permisos sensibles continúan siendo responsabilidad del backend.
+- Se extendió el botón reutilizable para mostrar correctamente operaciones en proceso.
 - El build de producción de Angular finalizó correctamente.

@@ -1,0 +1,126 @@
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(360px, 1.2fr);
+  gap: 1.25rem;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #d9e3ec;
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.05);
+}
+.panel h2 {
+  margin: 0 0 1rem;
+  color: #102a43;
+  font-size: 1.1rem;
+}
+.form-panel {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: #334e68;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #bfd0df;
+  border-radius: 9px;
+  padding: 0.65rem 0.75rem;
+  color: #102a43;
+  font: inherit;
+  background: #fff;
+}
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+.two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.item-list {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 530px;
+  overflow: auto;
+}
+.list-item,
+.product,
+.audit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem;
+  border: 1px solid #e5edf3;
+  border-radius: 12px;
+}
+p {
+  margin: 0.22rem 0 0;
+  color: #627d98;
+  font-size: 0.87rem;
+}
+.price {
+  color: #167d9a;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.roles {
+  color: #167d9a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: right;
+}
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: #eaf5f4;
+  color: #167d9a;
+}
+.notice.error {
+  background: #fff0ee;
+  color: #bd3f2b;
+}
+.cash-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+.cash-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.cash-summary article {
+  background: #102a43;
+  border-radius: 15px;
+  padding: 1rem 1.2rem;
+  color: #eaf5f4;
+  display: grid;
+  gap: 0.25rem;
+}
+.cash-summary span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.cash-summary strong {
+  font-size: 1.3rem;
+}
+@media (max-width: 820px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+  .cash-summary {
+    grid-template-columns: 1fr;
+  }
+}
