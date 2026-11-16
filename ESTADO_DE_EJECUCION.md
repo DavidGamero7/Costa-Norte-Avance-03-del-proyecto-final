@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 5 - Pedidos, mesas e inventario: completada.**
+**Fase 6 - Caja, cobros y arqueo: completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Fase 6 - Caja, cobros y arqueo. Iniciarla solo con la señal expresa del usuario.
+Fase 7 - Integración transitoria de interfaz y API. Iniciarla solo con la señal expresa del usuario.
 
 ## Fase 2 completada
 
@@ -55,3 +55,12 @@ Fase 6 - Caja, cobros y arqueo. Iniciarla solo con la señal expresa del usuario
 - Se definieron transiciones válidas: pendiente → preparación/cancelado, preparación → servido/cancelado y servido → cobrado.
 - No se puede liberar manualmente una mesa mientras tenga pedidos activos.
 - Se validaron los flujos críticos de creación y cancelación: 2 pruebas aprobadas.
+
+## Fase 6 completada
+
+- Se aplicó la migración incremental `V006__asociar_pedidos_a_caja.sql`: los pedidos nuevos cobrados se vinculan con su caja, sin modificar pedidos históricos.
+- Un cobro requiere caja abierta, método de pago válido y actualiza ventas totales por efectivo, tarjeta u otros medios.
+- Los movimientos requieren la caja abierta actual; no pueden enviarse a una caja cerrada ni a otro turno.
+- Se añadió el arqueo consultable con monto esperado, contado y diferencia; considera efectivo inicial, ventas en efectivo e ingresos/egresos en efectivo.
+- La apertura y el cierre validan montos, impiden duplicar una caja abierta y registran la diferencia en auditoría.
+- Se validaron asociación de cobro y cálculo de arqueo: 2 pruebas aprobadas.

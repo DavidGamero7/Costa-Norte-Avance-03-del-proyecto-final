@@ -1,5 +1,6 @@
 package com.ejemplo.app.controllers;
 
+import com.ejemplo.app.dto.ArqueoCajaDTO;
 import com.ejemplo.app.models.CierreCaja;
 import com.ejemplo.app.services.CierreCajaService;
 import com.ejemplo.app.security.UsuarioActual;
@@ -41,15 +42,10 @@ public class CierreCajaController {
     @PostMapping("/abrir")
     @Operation(summary = "Abrir turno de caja con monto inicial")
     public ResponseEntity<?> abrirCaja(@RequestBody Map<String, Object> request) {
-        try {
-            BigDecimal montoInicial = new BigDecimal(request.get("montoInicial").toString());
-            String observaciones = (String) request.getOrDefault("observaciones", "Apertura turno regular");
-
-            CierreCaja abierta = cierreCajaService.abrirCaja(montoInicial, usuarioActual.email(), observaciones);
-            return ResponseEntity.status(HttpStatus.CREATED).body(abierta);
-        } catch (IllegalStateException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+        BigDecimal montoInicial = new BigDecimal(request.get("montoInicial").toString());
+        String observaciones = (String) request.getOrDefault("observaciones", "Apertura turno regular");
+        CierreCaja abierta = cierreCajaService.abrirCaja(montoInicial, usuarioActual.email(), observaciones);
+        return ResponseEntity.status(HttpStatus.CREATED).body(abierta);
     }
 
     @PostMapping("/{id}/cerrar")
@@ -58,14 +54,15 @@ public class CierreCajaController {
             @PathVariable Long id,
             @RequestBody Map<String, Object> request
     ) {
-        try {
-            BigDecimal montoFinal = new BigDecimal(request.get("montoFinal").toString());
-            String observaciones = (String) request.getOrDefault("observaciones", "Cierre conforme");
+        BigDecimal montoFinal = new BigDecimal(request.get("montoFinal").toString());
+        String observaciones = (String) request.getOrDefault("observaciones", "Cierre conforme");
+        CierreCaja cerrada = cierreCajaService.cerrarCaja(id, montoFinal, usuarioActual.email(), observaciones);
+        return ResponseEntity.ok(cerrada);
+    }
 
-            CierreCaja cerrada = cierreCajaService.cerrarCaja(id, montoFinal, usuarioActual.email(), observaciones);
-            return ResponseEntity.ok(cerrada);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    @GetMapping("/{id}/arqueo")
+    @Operation(summary = "Consultar el arqueo calculado de una caja")
+    public ResponseEntity<ArqueoCajaDTO> obtenerArqueo(@PathVariable Long id) {
+        return ResponseEntity.ok(cierreCajaService.obtenerArqueo(id));
     }
 }

@@ -29,6 +29,7 @@ public class PedidoService {
     private final MozoRepository mozoRepository;
     private final ProductoRepository productoRepository;
     private final AuditoriaService auditoriaService;
+    private final CierreCajaService cierreCajaService;
 
     @Transactional(readOnly = true)
     public List<Pedido> listarTodos() {
@@ -83,8 +84,8 @@ public class PedidoService {
         validarTransicion(pedido.getEstado(), nuevoEstado);
 
         pedido.setEstado(nuevoEstado);
-        if (metodoPago != null) {
-            pedido.setMetodoPago(metodoPago);
+        if (nuevoEstado == Pedido.EstadoPedido.COBRADO) {
+            cierreCajaService.registrarCobro(pedido, metodoPago, usuario);
         }
 
         if (nuevoEstado == Pedido.EstadoPedido.CANCELADO) {

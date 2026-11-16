@@ -36,6 +36,10 @@ public class Pedido {
     @JoinColumn(name = "usuario_id")
     private User usuario;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cierre_caja_id")
+    private CierreCaja cierreCaja;
+
     @Column(length = 100)
     private String cliente;
 

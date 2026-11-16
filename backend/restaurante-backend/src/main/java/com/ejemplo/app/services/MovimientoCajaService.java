@@ -1,5 +1,6 @@
 package com.ejemplo.app.services;
 
+import com.ejemplo.app.exceptions.BusinessRuleException;
 import com.ejemplo.app.models.CierreCaja;
 import com.ejemplo.app.models.MovimientoCaja;
 import com.ejemplo.app.repositories.CierreCajaRepository;
@@ -30,13 +31,15 @@ public class MovimientoCajaService {
 
     @Transactional
     public MovimientoCaja registrarMovimiento(MovimientoCaja mov, String usuario) {
-        // Asociar a caja abierta actual si no tiene ID explícito
-        if (mov.getCierreCaja() == null) {
-            cierreCajaRepository.findFirstByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA)
-                    .ifPresent(mov::setCierreCaja);
+        CierreCaja cajaAbierta = cierreCajaRepository.findFirstByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA)
+                .orElseThrow(() -> new BusinessRuleException("No existe una caja abierta para registrar el movimiento."));
+        if (mov.getCierreCaja() != null && mov.getCierreCaja().getId() != null
+                && !mov.getCierreCaja().getId().equals(cajaAbierta.getId())) {
+            throw new BusinessRuleException("Los movimientos solo pueden registrarse en la caja actualmente abierta.");
         }
+        mov.setCierreCaja(cajaAbierta);
 
-        mov.setUsuarioResponsable(usuario != null ? usuario : "CAJERO");
+        mov.setUsuarioResponsable(usuario);
         MovimientoCaja guardado = movimientoRepository.save(mov);
 
         auditoriaService.registrar(
