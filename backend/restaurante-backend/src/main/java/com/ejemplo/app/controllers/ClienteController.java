@@ -2,6 +2,7 @@ package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.Cliente;
 import com.ejemplo.app.services.ClienteService;
+import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,6 +21,7 @@ import java.util.List;
 public class ClienteController {
 
     private final ClienteService clienteService;
+    private final UsuarioActual usuarioActual;
 
     @GetMapping
     @Operation(summary = "Listar clientes o buscar por documento/nombre")
@@ -51,11 +53,10 @@ public class ClienteController {
     @PostMapping
     @Operation(summary = "Registrar nuevo cliente")
     public ResponseEntity<Cliente> crear(
-            @Valid @RequestBody Cliente cliente,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @Valid @RequestBody Cliente cliente
     ) {
         cliente.setId(null);
-        Cliente guardado = clienteService.guardar(cliente, usuario);
+        Cliente guardado = clienteService.guardar(cliente, usuarioActual.email());
         return ResponseEntity.status(HttpStatus.CREATED).body(guardado);
     }
 
@@ -63,22 +64,20 @@ public class ClienteController {
     @Operation(summary = "Actualizar cliente existente")
     public ResponseEntity<Cliente> actualizar(
             @PathVariable Long id,
-            @Valid @RequestBody Cliente cliente,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @Valid @RequestBody Cliente cliente
     ) {
         return clienteService.buscarPorId(id).map(existente -> {
             cliente.setId(id);
-            return ResponseEntity.ok(clienteService.guardar(cliente, usuario));
+            return ResponseEntity.ok(clienteService.guardar(cliente, usuarioActual.email()));
         }).orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar cliente")
     public ResponseEntity<Void> eliminar(
-            @PathVariable Long id,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @PathVariable Long id
     ) {
-        if (clienteService.eliminar(id, usuario)) {
+        if (clienteService.eliminar(id, usuarioActual.email())) {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();

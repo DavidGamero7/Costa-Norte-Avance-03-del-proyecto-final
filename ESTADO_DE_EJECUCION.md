@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 3 - Autenticación JWT basada en datos reales: completada.**
+**Fase 4 - Autorización por rol y auditoría confiable: completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Fase 4 - Autorización por rol y auditoría confiable. Iniciarla solo con la señal expresa del usuario.
+Fase 5 - Pedidos, mesas e inventario. Iniciarla solo con la señal expresa del usuario.
 
 ## Fase 2 completada
 
@@ -37,3 +37,12 @@ Fase 4 - Autorización por rol y auditoría confiable. Iniciarla solo con la se�
 - Se bloquea el acceso si el usuario no posee un rol asignado.
 - Los tokens inválidos o vencidos se responden como no autorizados, sin revelar detalles internos.
 - Se ejecutó una única prueba focalizada de usuarios: 3 pruebas aprobadas.
+
+## Fase 4 completada
+
+- Se restringieron administración, usuarios, mozos y auditoría a `ROLE_ADMIN`.
+- Se protegieron caja y movimientos para `ROLE_ADMIN` o el futuro rol explícito `ROLE_CAJA`.
+- Se limitó la operación de pedidos, clientes y mesas a roles operativos; `ROLE_USER` se conserva como compatibilidad temporal con las cuentas V3 existentes.
+- Se eliminó `X-Usuario` y el campo de usuario enviado en solicitudes de caja.
+- La auditoría obtiene el actor desde el JWT validado por Spring Security, por lo que ya no acepta una identidad falsificada desde el navegador.
+- Se confirmó la compilación del backend sin ejecutar pruebas extensas ni modificar datos.

@@ -2,6 +2,7 @@ package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.CierreCaja;
 import com.ejemplo.app.services.CierreCajaService;
+import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@ import java.util.Map;
 public class CierreCajaController {
 
     private final CierreCajaService cierreCajaService;
+    private final UsuarioActual usuarioActual;
 
     @GetMapping
     @Operation(summary = "Listar histórico de cierres de caja")
@@ -41,10 +43,9 @@ public class CierreCajaController {
     public ResponseEntity<?> abrirCaja(@RequestBody Map<String, Object> request) {
         try {
             BigDecimal montoInicial = new BigDecimal(request.get("montoInicial").toString());
-            String usuario = (String) request.getOrDefault("usuario", "ADMIN_CAJA");
             String observaciones = (String) request.getOrDefault("observaciones", "Apertura turno regular");
 
-            CierreCaja abierta = cierreCajaService.abrirCaja(montoInicial, usuario, observaciones);
+            CierreCaja abierta = cierreCajaService.abrirCaja(montoInicial, usuarioActual.email(), observaciones);
             return ResponseEntity.status(HttpStatus.CREATED).body(abierta);
         } catch (IllegalStateException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
@@ -59,10 +60,9 @@ public class CierreCajaController {
     ) {
         try {
             BigDecimal montoFinal = new BigDecimal(request.get("montoFinal").toString());
-            String usuario = (String) request.getOrDefault("usuario", "ADMIN_CAJA");
             String observaciones = (String) request.getOrDefault("observaciones", "Cierre conforme");
 
-            CierreCaja cerrada = cierreCajaService.cerrarCaja(id, montoFinal, usuario, observaciones);
+            CierreCaja cerrada = cierreCajaService.cerrarCaja(id, montoFinal, usuarioActual.email(), observaciones);
             return ResponseEntity.ok(cerrada);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));

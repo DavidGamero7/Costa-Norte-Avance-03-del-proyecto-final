@@ -2,6 +2,7 @@ package com.ejemplo.app.services;
 
 import com.ejemplo.app.models.Auditoria;
 import com.ejemplo.app.repositories.AuditoriaRepository;
+import com.ejemplo.app.security.UsuarioActual;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,11 +15,12 @@ import java.util.List;
 public class AuditoriaService {
 
     private final AuditoriaRepository auditoriaRepository;
+    private final UsuarioActual usuarioActual;
 
     @Transactional
-    public Auditoria registrar(String usuario, String accion, String modulo, String detalles) {
+    public Auditoria registrar(String usuarioIgnorado, String accion, String modulo, String detalles) {
         Auditoria auditoria = Auditoria.builder()
-                .usuario(usuario)
+                .usuario(usuarioActual.email())
                 .accion(accion)
                 .modulo(modulo)
                 .detalles(detalles)

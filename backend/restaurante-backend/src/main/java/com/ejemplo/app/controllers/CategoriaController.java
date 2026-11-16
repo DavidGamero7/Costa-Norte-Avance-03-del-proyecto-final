@@ -2,6 +2,7 @@ package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.Categoria;
 import com.ejemplo.app.services.CategoriaService;
+import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,6 +21,7 @@ import java.util.List;
 public class CategoriaController {
 
     private final CategoriaService categoriaService;
+    private final UsuarioActual usuarioActual;
 
     @GetMapping("/hello")
     @Operation(summary = "Endpoint de saludo de prueba")
@@ -50,11 +52,10 @@ public class CategoriaController {
     @PostMapping
     @Operation(summary = "Crear nueva categoría")
     public ResponseEntity<Categoria> crear(
-            @Valid @RequestBody Categoria categoria,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @Valid @RequestBody Categoria categoria
     ) {
         categoria.setId(null);
-        Categoria nueva = categoriaService.guardar(categoria, usuario);
+        Categoria nueva = categoriaService.guardar(categoria, usuarioActual.email());
         return ResponseEntity.status(HttpStatus.CREATED).body(nueva);
     }
 
@@ -62,22 +63,20 @@ public class CategoriaController {
     @Operation(summary = "Actualizar categoría")
     public ResponseEntity<Categoria> actualizar(
             @PathVariable Long id,
-            @Valid @RequestBody Categoria categoria,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @Valid @RequestBody Categoria categoria
     ) {
         return categoriaService.buscarPorId(id).map(existente -> {
             categoria.setId(id);
-            return ResponseEntity.ok(categoriaService.guardar(categoria, usuario));
+            return ResponseEntity.ok(categoriaService.guardar(categoria, usuarioActual.email()));
         }).orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar categoría")
     public ResponseEntity<Void> eliminar(
-            @PathVariable Long id,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @PathVariable Long id
     ) {
-        if (categoriaService.eliminar(id, usuario)) {
+        if (categoriaService.eliminar(id, usuarioActual.email())) {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();

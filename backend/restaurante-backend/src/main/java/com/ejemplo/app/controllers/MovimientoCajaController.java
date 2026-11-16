@@ -2,6 +2,7 @@ package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.MovimientoCaja;
 import com.ejemplo.app.services.MovimientoCajaService;
+import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,6 +21,7 @@ import java.util.List;
 public class MovimientoCajaController {
 
     private final MovimientoCajaService movimientoService;
+    private final UsuarioActual usuarioActual;
 
     @GetMapping
     @Operation(summary = "Listar todos los movimientos de caja")
@@ -36,10 +38,9 @@ public class MovimientoCajaController {
     @PostMapping
     @Operation(summary = "Registrar ingreso o egreso de caja")
     public ResponseEntity<MovimientoCaja> registrar(
-            @Valid @RequestBody MovimientoCaja mov,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "CAJERO") String usuario
+            @Valid @RequestBody MovimientoCaja mov
     ) {
-        MovimientoCaja guardado = movimientoService.registrarMovimiento(mov, usuario);
+        MovimientoCaja guardado = movimientoService.registrarMovimiento(mov, usuarioActual.email());
         return ResponseEntity.status(HttpStatus.CREATED).body(guardado);
     }
 }

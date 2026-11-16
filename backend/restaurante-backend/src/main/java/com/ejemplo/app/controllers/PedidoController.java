@@ -2,6 +2,7 @@ package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.Pedido;
 import com.ejemplo.app.services.PedidoService;
+import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import java.util.List;
 public class PedidoController {
 
     private final PedidoService pedidoService;
+    private final UsuarioActual usuarioActual;
 
     @GetMapping
     @Operation(summary = "Listar pedidos con filtro opcional por estado")
@@ -40,10 +42,9 @@ public class PedidoController {
     @PostMapping
     @Operation(summary = "Crear nuevo pedido")
     public ResponseEntity<Pedido> crear(
-            @RequestBody Pedido pedido,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "MOZO_1") String usuario
+            @RequestBody Pedido pedido
     ) {
-        Pedido creado = pedidoService.crearPedido(pedido, usuario);
+        Pedido creado = pedidoService.crearPedido(pedido, usuarioActual.email());
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 
@@ -52,11 +53,10 @@ public class PedidoController {
     public ResponseEntity<Pedido> cambiarEstado(
             @PathVariable Long id,
             @RequestParam Pedido.EstadoPedido estado,
-            @RequestParam(required = false) String metodoPago,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "CAJERO") String usuario
+            @RequestParam(required = false) String metodoPago
     ) {
         try {
-            Pedido actualizado = pedidoService.cambiarEstado(id, estado, metodoPago, usuario);
+            Pedido actualizado = pedidoService.cambiarEstado(id, estado, metodoPago, usuarioActual.email());
             return ResponseEntity.ok(actualizado);
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
@@ -66,10 +66,9 @@ public class PedidoController {
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar o cancelar pedido")
     public ResponseEntity<Void> eliminar(
-            @PathVariable Long id,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @PathVariable Long id
     ) {
-        if (pedidoService.eliminar(id, usuario)) {
+        if (pedidoService.eliminar(id, usuarioActual.email())) {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();

@@ -49,19 +49,21 @@ public class SecurityConfig {
                         .requestMatchers("/auth/**", "/api/users/login").permitAll()
                         .requestMatchers("/h2-console/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
 
-                        // Protección basada en roles
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/user/**").hasRole("USER")
+                        // Administración y auditoría: solo administradores.
+                        .requestMatchers("/admin/**", "/api/auditoria/**", "/api/users/**", "/api/mozos/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/productos/**", "/api/categorias/**", "/api/mesas/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/productos/**", "/api/categorias/**", "/api/mesas/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/productos/**", "/api/categorias/**", "/api/mesas/**", "/api/clientes/**", "/api/pedidos/**").hasRole("ADMIN")
 
-                        // Endpoints que requieren autenticación con token JWT
-                        .requestMatchers("/empleados/**").authenticated()
-                        .requestMatchers("/hello").authenticated()
-                        .requestMatchers("/api/users/**").authenticated()
-                        .requestMatchers("/api/productos/**").authenticated()
-                        .requestMatchers("/api/pedidos/**").authenticated()
-                        .requestMatchers("/api/clientes/**").authenticated()
-                        .requestMatchers("/api/categorias/**").authenticated()
-                        .requestMatchers("/api/mesas/**", "/api/mozos/**", "/api/cierre-caja/**").authenticated()
+                        // Operación diaria. ROLE_USER es la compatibilidad temporal para las cuentas V3 existentes.
+                        .requestMatchers(HttpMethod.POST, "/api/pedidos/**", "/api/clientes/**").hasAnyRole("ADMIN", "MOZO", "CAJA", "USER")
+                        .requestMatchers(HttpMethod.PUT, "/api/clientes/**").hasAnyRole("ADMIN", "MOZO", "CAJA", "USER")
+                        .requestMatchers(HttpMethod.PATCH, "/api/pedidos/**", "/api/mesas/**").hasAnyRole("ADMIN", "MOZO", "CAJA", "USER")
+                        .requestMatchers("/api/cierre-caja/**", "/api/movimientos-caja/**").hasAnyRole("ADMIN", "CAJA")
+
+                        // Consultas de operación: cualquier sesión autenticada.
+                        .requestMatchers("/empleados/**", "/hello", "/user/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
 
                         // Cualquier otra petición requiere autenticación
                         .anyRequest().authenticated()

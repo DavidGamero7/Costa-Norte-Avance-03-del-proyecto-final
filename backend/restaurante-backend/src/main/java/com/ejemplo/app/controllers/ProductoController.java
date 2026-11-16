@@ -2,6 +2,7 @@ package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.Producto;
 import com.ejemplo.app.services.ProductoService;
+import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,6 +21,7 @@ import java.util.List;
 public class ProductoController {
 
     private final ProductoService productoService;
+    private final UsuarioActual usuarioActual;
 
     @GetMapping
     @Operation(summary = "Listar todos los productos")
@@ -41,11 +43,10 @@ public class ProductoController {
     @PostMapping
     @Operation(summary = "Crear nuevo producto")
     public ResponseEntity<Producto> crear(
-            @Valid @RequestBody Producto producto,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @Valid @RequestBody Producto producto
     ) {
         producto.setId(null);
-        Producto nuevo = productoService.guardar(producto, usuario);
+        Producto nuevo = productoService.guardar(producto, usuarioActual.email());
         return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
     }
 
@@ -53,12 +54,11 @@ public class ProductoController {
     @Operation(summary = "Actualizar producto existente")
     public ResponseEntity<Producto> actualizar(
             @PathVariable Long id,
-            @Valid @RequestBody Producto producto,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @Valid @RequestBody Producto producto
     ) {
         return productoService.buscarPorId(id).map(existente -> {
             producto.setId(id);
-            Producto actualizado = productoService.guardar(producto, usuario);
+            Producto actualizado = productoService.guardar(producto, usuarioActual.email());
             return ResponseEntity.ok(actualizado);
         }).orElse(ResponseEntity.notFound().build());
     }
@@ -66,10 +66,9 @@ public class ProductoController {
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar producto por ID")
     public ResponseEntity<Void> eliminar(
-            @PathVariable Long id,
-            @RequestHeader(value = "X-Usuario", required = false, defaultValue = "ADMIN") String usuario
+            @PathVariable Long id
     ) {
-        if (productoService.eliminar(id, usuario)) {
+        if (productoService.eliminar(id, usuarioActual.email())) {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();
