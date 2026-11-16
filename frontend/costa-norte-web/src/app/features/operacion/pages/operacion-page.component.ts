@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { OperacionService } from '../../../core/api/operacion.service';
+import { apiMessage } from '../../../core/api/api-error';
 import { Cliente, Mesa, Pedido, Producto } from '../../../core/api/operacion.models';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
@@ -135,8 +136,8 @@ export class OperacionPageComponent implements OnInit {
           this.saving.set(false);
           this.refresh();
         },
-        error: (e) => {
-          this.error.set(e.error?.message ?? 'No fue posible registrar la comanda.');
+        error: (e: unknown) => {
+          this.error.set(apiMessage(e, 'No fue posible registrar la comanda.'));
           this.saving.set(false);
         },
       });
@@ -145,7 +146,7 @@ export class OperacionPageComponent implements OnInit {
     const estado = (event.target as HTMLSelectElement).value;
     this.api.estadoMesa(table.id, estado).subscribe({
       next: () => this.refresh(),
-      error: (e) => this.error.set(e.error?.message ?? 'No se pudo actualizar la mesa.'),
+      error: (e: unknown) => this.error.set(apiMessage(e, 'No se pudo actualizar la mesa.')),
     });
   }
   nextState(order: Pedido) {
@@ -160,7 +161,7 @@ export class OperacionPageComponent implements OnInit {
       .estadoPedido(order.id, estado, estado === 'COBRADO' ? 'EFECTIVO' : undefined)
       .subscribe({
         next: () => this.refresh(),
-        error: (e) => this.error.set(e.error?.message ?? 'No se pudo cambiar el estado.'),
+        error: (e: unknown) => this.error.set(apiMessage(e, 'No se pudo cambiar el estado.')),
       });
   }
   createClient() {
@@ -180,7 +181,7 @@ export class OperacionPageComponent implements OnInit {
         });
         this.refresh();
       },
-      error: (e) => this.error.set(e.error?.message ?? 'No se pudo registrar el cliente.'),
+      error: (e: unknown) => this.error.set(apiMessage(e, 'No se pudo registrar el cliente.')),
     });
   }
   tone(status: string): 'success' | 'warning' | 'neutral' | 'danger' {

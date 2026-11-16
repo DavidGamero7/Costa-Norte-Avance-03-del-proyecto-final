@@ -2,11 +2,16 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { API_URL } from '../config/api.config';
 import {
+  AperturaCajaRequest,
   Categoria,
   ArqueoCaja,
   Auditoria,
   CierreCaja,
+  CierreCajaRequest,
   MovimientoCaja,
+  MovimientoCajaRequest,
+  MozoCreateRequest,
+  ProductoCreateRequest,
   Usuario,
 } from './administracion.models';
 import { Mozo, Producto } from './operacion.models';
@@ -20,13 +25,13 @@ export class AdministracionService {
   mozos() {
     return this.http.get<Mozo[]>(`${API_URL}/api/mozos?todos=true`);
   }
-  crearMozo(body: Omit<Mozo, 'id'> & { codigo: string; telefono?: string }) {
+  crearMozo(body: MozoCreateRequest) {
     return this.http.post<Mozo>(`${API_URL}/api/mozos`, body);
   }
   productos() {
     return this.http.get<Producto[]>(`${API_URL}/api/productos`);
   }
-  crearProducto(body: object) {
+  crearProducto(body: ProductoCreateRequest) {
     return this.http.post<Producto>(`${API_URL}/api/productos`, body);
   }
   cierres() {
@@ -35,22 +40,16 @@ export class AdministracionService {
   cajaActual() {
     return this.http.get<CierreCaja | null>(`${API_URL}/api/cierre-caja/actual`);
   }
-  abrirCaja(montoInicial: number, observaciones: string) {
-    return this.http.post<CierreCaja>(`${API_URL}/api/cierre-caja/abrir`, {
-      montoInicial,
-      observaciones,
-    });
+  abrirCaja(body: AperturaCajaRequest) {
+    return this.http.post<CierreCaja>(`${API_URL}/api/cierre-caja/abrir`, body);
   }
-  cerrarCaja(id: number, montoFinal: number, observaciones: string) {
-    return this.http.post<CierreCaja>(`${API_URL}/api/cierre-caja/${id}/cerrar`, {
-      montoFinal,
-      observaciones,
-    });
+  cerrarCaja(id: number, body: CierreCajaRequest) {
+    return this.http.post<CierreCaja>(`${API_URL}/api/cierre-caja/${id}/cerrar`, body);
   }
   movimientos() {
     return this.http.get<MovimientoCaja[]>(`${API_URL}/api/movimientos-caja`);
   }
-  crearMovimiento(body: object) {
+  crearMovimiento(body: MovimientoCajaRequest) {
     return this.http.post<MovimientoCaja>(`${API_URL}/api/movimientos-caja`, body);
   }
   arqueo(id: number) {

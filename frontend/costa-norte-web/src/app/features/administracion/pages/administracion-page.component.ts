@@ -2,14 +2,16 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { Observable, forkJoin } from 'rxjs';
 import { AdministracionService } from '../../../core/api/administracion.service';
+import { apiMessage } from '../../../core/api/api-error';
 import {
   ArqueoCaja,
   Auditoria,
   Categoria,
   CierreCaja,
   MovimientoCaja,
+  MovimientoCajaRequest,
   Usuario,
 } from '../../../core/api/administracion.models';
 import { Mozo, Producto } from '../../../core/api/operacion.models';
@@ -85,12 +87,10 @@ export class AdministracionPageComponent implements OnInit {
     this.loading.set(true);
     this.error.set(null);
     if (this.screen === 'personal') {
-      this.api
-        .mozos()
-        .subscribe({
-          next: (data) => this.finish(() => this.mozos.set(data)),
-          error: () => this.fail(),
-        });
+      this.api.mozos().subscribe({
+        next: (data) => this.finish(() => this.mozos.set(data)),
+        error: () => this.fail(),
+      });
       return;
     }
     if (this.screen === 'productos') {
@@ -170,7 +170,7 @@ export class AdministracionPageComponent implements OnInit {
   abrirCaja() {
     if (this.abrirCajaForm.invalid) return this.abrirCajaForm.markAllAsTouched();
     const value = this.abrirCajaForm.getRawValue();
-    this.save(this.api.abrirCaja(value.montoInicial, value.observaciones), () => {});
+    this.save(this.api.abrirCaja(value), () => {});
   }
 
   createMovimiento() {
@@ -178,9 +178,16 @@ export class AdministracionPageComponent implements OnInit {
       return this.error.set('Primero abre una caja para registrar movimientos.');
     if (this.movimientoForm.invalid) return this.movimientoForm.markAllAsTouched();
     const value = this.movimientoForm.getRawValue();
-    this.save(this.api.crearMovimiento({ ...value, metodoPago: 'EFECTIVO' }), () => {
-      this.movimientoForm.reset({ tipoMovimiento: 'INGRESO', monto: 0, motivo: '' });
-    });
+    this.save(
+      this.api.crearMovimiento({
+        ...value,
+        tipoMovimiento: value.tipoMovimiento as MovimientoCajaRequest['tipoMovimiento'],
+        metodoPago: 'EFECTIVO',
+      }),
+      () => {
+        this.movimientoForm.reset({ tipoMovimiento: 'INGRESO', monto: 0, motivo: '' });
+      },
+    );
   }
 
   cerrarCaja() {
@@ -188,10 +195,10 @@ export class AdministracionPageComponent implements OnInit {
     if (!caja) return;
     if (this.cerrarCajaForm.invalid) return this.cerrarCajaForm.markAllAsTouched();
     const value = this.cerrarCajaForm.getRawValue();
-    this.save(this.api.cerrarCaja(caja.id, value.montoFinal, value.observaciones), () => {});
+    this.save(this.api.cerrarCaja(caja.id, value), () => {});
   }
 
-  private save(request: any, afterSave: () => void) {
+  private save(request: Observable<unknown>, afterSave: () => void) {
     this.saving.set(true);
     this.error.set(null);
     request.subscribe({
@@ -200,8 +207,8 @@ export class AdministracionPageComponent implements OnInit {
         this.saving.set(false);
         this.refresh();
       },
-      error: (e: any) => {
-        this.error.set(e.error?.message ?? 'No fue posible guardar la información.');
+      error: (e: unknown) => {
+        this.error.set(apiMessage(e, 'No fue posible guardar la información.'));
         this.saving.set(false);
       },
     });

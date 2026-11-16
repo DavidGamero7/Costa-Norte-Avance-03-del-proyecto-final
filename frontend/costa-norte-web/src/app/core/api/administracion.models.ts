@@ -4,6 +4,36 @@ export interface Categoria {
   descripcion?: string;
   activo?: boolean;
 }
+export interface MozoCreateRequest {
+  nombre: string;
+  apellido: string;
+  codigo: string;
+  telefono?: string;
+  activo: boolean;
+}
+export interface ProductoCreateRequest {
+  nombre: string;
+  descripcion?: string;
+  precio: number;
+  stock: number;
+  disponible: boolean;
+  imagenUrl?: string | null;
+  categoria: { id: number };
+}
+export interface AperturaCajaRequest {
+  montoInicial: number;
+  observaciones: string;
+}
+export interface CierreCajaRequest {
+  montoFinal: number;
+  observaciones: string;
+}
+export interface MovimientoCajaRequest {
+  tipoMovimiento: 'INGRESO' | 'EGRESO';
+  monto: number;
+  motivo: string;
+  metodoPago: 'EFECTIVO';
+}
 export interface CierreCaja {
   id: number;
   fechaApertura: string;

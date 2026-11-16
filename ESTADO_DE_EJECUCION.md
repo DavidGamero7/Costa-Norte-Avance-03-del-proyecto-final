@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 6: administración completada.**
+**Migración Angular - Fase 7: integración completa con la API completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 7 - integración y consistencia final de API.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 8 - pruebas y validación visual.
 
 ## Fase 2 completada
 
@@ -132,4 +132,13 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 7
 - Caja permite abrir turno, registrar ingresos o egresos, consultar el arqueo y cerrar turno sin enviar una identidad desde el navegador.
 - Usuarios y actividad expone únicamente consulta de perfiles y auditoría; los permisos sensibles continúan siendo responsabilidad del backend.
 - Se extendió el botón reutilizable para mostrar correctamente operaciones en proceso.
+- El build de producción de Angular finalizó correctamente.
+
+## Migración Angular - Fase 7 completada
+
+- Se revisaron las rutas consumidas y se confirmó que Angular no utiliza cuentas demo, datos de respaldo ni tokens generados localmente.
+- Los cuerpos de creación de personal, productos, apertura/cierre y movimientos de caja ahora están definidos mediante contratos TypeScript explícitos.
+- Se centralizó la lectura de errores de API para los flujos de operación y administración.
+- Una respuesta no autorizada fuera del login elimina la sesión y dirige de forma segura al acceso de Costa Norte.
+- La URL del backend continúa definida por ambiente, sin rutas dispersas en las pantallas.
 - El build de producción de Angular finalizó correctamente.
