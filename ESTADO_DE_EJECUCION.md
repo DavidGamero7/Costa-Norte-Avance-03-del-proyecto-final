@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 8 - Pruebas, documentación y preparación de entrega: completada.**
+**Migración Angular - Fase 1: inventario funcional y visual completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 1 - Inventario funcional y visual.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 2 - creación del proyecto y base técnica.
 
 ## Fase 2 completada
 
@@ -80,3 +80,10 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 1
 - Se creó `GUIA_ENTREGA_BACKEND.md` con arranque seguro, base de datos, migración y validación esencial.
 - El contrato de API, las migraciones y la guía de inicio quedan preparados para el nuevo frontend Angular.
 - No se realizaron más cambios de diseño sobre el paquete React/Vite heredado: será reemplazado durante las nueve fases de Angular.
+
+## Migración Angular - Fase 1 completada
+
+- Se inventariaron rutas, módulos, permisos, estados vacíos y acciones del POS de referencia.
+- Se definió la identidad Costa Norte: azul profundo, océano, menta, coral y arena; tipografía, espaciado e iconografía consistentes.
+- Se aprobó un login Angular nuevo sin cuentas rápidas, correos demo, tokens falsos ni marca RestoFlow POS.
+- Se documentó la matriz pantalla-API y los componentes reutilizables que se construirán a partir de la Fase 2.
