@@ -2,6 +2,7 @@ package com.ejemplo.app.services.impl;
 
 import com.ejemplo.app.models.Pedido;
 import com.ejemplo.app.models.User;
+import com.ejemplo.app.exceptions.ResourceNotFoundException;
 import com.ejemplo.app.repositories.UserRepository;
 import com.ejemplo.app.services.UserService;
 import lombok.AllArgsConstructor;
@@ -40,7 +41,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public User getUserById(Long userId) {
         Optional<User> optionalUser = userRepository.findById(userId);
-        return optionalUser.orElseThrow(() -> new RuntimeException("Usuario no encontrado con ID: " + userId));
+        return optionalUser.orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado con ID: " + userId));
     }
 
     @Override
@@ -53,7 +54,7 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public User updateUser(User user) {
         User existingUser = userRepository.findById(user.getId())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado con ID: " + user.getId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado con ID: " + user.getId()));
 
         existingUser.setFirstName(user.getFirstName());
         existingUser.setLastName(user.getLastName());
@@ -75,7 +76,7 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void deleteUser(Long userId) {
         if (!userRepository.existsById(userId)) {
-            throw new RuntimeException("Usuario no encontrado con ID: " + userId);
+            throw new ResourceNotFoundException("Usuario no encontrado con ID: " + userId);
         }
         userRepository.deleteById(userId);
     }
@@ -102,7 +103,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public User buscarPorEmail(String email) {
         return userRepository.buscarPorEmail(email)
-                .orElseThrow(() -> new RuntimeException("No existe usuario con el correo: " + email));
+                .orElseThrow(() -> new ResourceNotFoundException("No existe usuario con el correo: " + email));
     }
 
     @Override

@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 1 - Preparación segura y continuidad de datos: completada.**
+**Fase 2 - Contratos seguros de usuario y API: completada.**
 
 ## Completado
 
@@ -18,4 +18,15 @@
 
 ## Próxima fase
 
-Fase 2 - Contratos seguros de usuario y API. Iniciarla solo con la señal expresa del usuario.
+Fase 3 - Autenticación JWT basada en datos reales. Iniciarla solo con la señal expresa del usuario.
+
+## Fase 2 completada
+
+- Se crearon contratos tipados para login, creación y actualización de usuarios.
+- Las respuestas de usuarios ahora usan un DTO público y no exponen contraseñas ni hashes.
+- La respuesta de login ya no contiene el campo `pwd`.
+- El login mantiene compatibilidad con el cuerpo actual `{ "user", "password" }`.
+- Se añadió manejo uniforme para datos inválidos, recursos no encontrados, cuerpos JSON inválidos y conflictos de datos.
+- Se corrigió y ejecutó la prueba afectada de usuarios: 3 pruebas aprobadas.
+
+Los roles del token siguen siendo una corrección pendiente de la Fase 3; no se modificaron en esta fase para respetar el orden del plan.

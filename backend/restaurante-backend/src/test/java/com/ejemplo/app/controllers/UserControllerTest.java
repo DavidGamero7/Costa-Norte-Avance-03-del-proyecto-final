@@ -1,6 +1,9 @@
 package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.dto.AuthResponseDTO;
+import com.ejemplo.app.dto.LoginRequestDTO;
+import com.ejemplo.app.dto.UserCreateRequestDTO;
+import com.ejemplo.app.dto.UserDTO;
 import com.ejemplo.app.models.User;
 import com.ejemplo.app.security.JwtUtils;
 import com.ejemplo.app.services.UserService;
@@ -11,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,14 +28,10 @@ import static org.mockito.Mockito.when;
 
 class UserControllerTest {
 
-    @Mock
-    private UserService userService;
-
-    @Mock
-    private JwtUtils jwtUtils;
-
-    @InjectMocks
-    private UserController sut;
+    @Mock private UserService userService;
+    @Mock private JwtUtils jwtUtils;
+    @Mock private PasswordEncoder passwordEncoder;
+    @InjectMocks private UserController sut;
 
     @BeforeEach
     void setUp() {
@@ -39,13 +39,12 @@ class UserControllerTest {
     }
 
     @Test
-    void whenCreateUser_shouldReturnCreatedStatusAndUser() {
-        User newUser = new User(null, "Ramesh", "Fadatare", "ramesh@gmail.com", "password123", 32, Set.of("ROLE_USER"), new ArrayList<>());
-        User savedUser = new User(1L, "Ramesh", "Fadatare", "ramesh@gmail.com", "$2a$10$encoded", 32, Set.of("ROLE_USER"), new ArrayList<>());
-
+    void whenCreateUser_shouldReturnPublicUserWithoutPassword() {
+        User savedUser = user(1L, "Ramesh", "ramesh@gmail.com", "$2a$10$encoded");
         when(userService.createUser(any(User.class))).thenReturn(savedUser);
 
-        ResponseEntity<User> response = sut.createUser(newUser);
+        ResponseEntity<UserDTO> response = sut.createUser(
+                new UserCreateRequestDTO("Ramesh", "Fadatare", "ramesh@gmail.com", "password123", 32));
 
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -53,14 +52,13 @@ class UserControllerTest {
     }
 
     @Test
-    void whenGetAllUsers_shouldReturnListOfUsers() {
-        List<User> list = new ArrayList<>();
-        list.add(new User(1L, "Ramesh", "Fadatare", "ramesh@gmail.com", "pass", 32, Set.of("ROLE_ADMIN"), new ArrayList<>()));
-        list.add(new User(2L, "Sebas", "Gonzales", "sebas@desweb.pe", "pwd", 24, Set.of("ROLE_USER"), new ArrayList<>()));
+    void whenGetAllUsers_shouldReturnPublicUsers() {
+        when(userService.getAllUsers()).thenReturn(List.of(
+                user(1L, "Ramesh", "ramesh@gmail.com", "$2a$10$encoded"),
+                user(2L, "Sebas", "sebas@desweb.pe", "$2a$10$encoded")
+        ));
 
-        when(userService.getAllUsers()).thenReturn(list);
-
-        ResponseEntity<List<User>> response = sut.getAllUsers();
+        ResponseEntity<List<UserDTO>> response = sut.getAllUsers();
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(2, response.getBody().size());
@@ -68,13 +66,22 @@ class UserControllerTest {
 
     @Test
     void whenLogin_shouldReturnJwtToken() {
-        when(jwtUtils.getJWTToken(eq("sebas"), any())).thenReturn("Bearer eyJhbGciOiJIUzUxMiJ9.fakeToken");
+        User sebas = user(2L, "Sebas", "sebas@desweb.pe", "$2a$10$encoded");
+        when(userService.buscarPorEmail("sebas")).thenReturn(sebas);
+        when(passwordEncoder.matches("pwd", "$2a$10$encoded")).thenReturn(true);
+        when(jwtUtils.getJWTToken(eq("sebas"), any())).thenReturn("Bearer fake-token");
 
-        ResponseEntity<AuthResponseDTO> response = sut.login("sebas", "pwd", null);
+        ResponseEntity<?> rawResponse = sut.login(new LoginRequestDTO("sebas", "pwd"));
+        AuthResponseDTO response = (AuthResponseDTO) rawResponse.getBody();
 
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertNotNull(response.getBody());
-        assertEquals("sebas", response.getBody().getUser());
-        assertEquals("Bearer eyJhbGciOiJIUzUxMiJ9.fakeToken", response.getBody().getToken());
+        assertEquals(HttpStatus.OK, rawResponse.getStatusCode());
+        assertNotNull(response);
+        assertEquals("sebas", response.getUser());
+        assertEquals("Bearer fake-token", response.getToken());
+    }
+
+    private User user(Long id, String firstName, String email, String password) {
+        return new User(id, firstName, "Fadatare", email, password, 32,
+                Set.of("ROLE_USER"), new ArrayList<>());
     }
 }

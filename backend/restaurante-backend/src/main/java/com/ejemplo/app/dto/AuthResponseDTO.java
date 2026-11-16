@@ -3,8 +3,7 @@ package com.ejemplo.app.dto;
 import lombok.*;
 
 /**
- * Objeto de respuesta para el login visto en el curso (Slide 13, 21).
- * Devuelve el nombre del usuario y el token de acceso JWT.
+ * Respuesta pública de autenticación.
  */
 @Getter
 @Setter
@@ -12,6 +11,5 @@ import lombok.*;
 @AllArgsConstructor
 public class AuthResponseDTO {
     private String user;
-    private String pwd;
     private String token;
 }
