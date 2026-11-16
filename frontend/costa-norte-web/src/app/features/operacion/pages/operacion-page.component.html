@@ -1,0 +1,192 @@
+@if (loading()) {
+  <div class="state">Cargando operación Costa Norte…</div>
+} @else {
+  @if (error(); as message) {
+    <div class="error">{{ message }}</div>
+  }
+  @switch (screen) {
+    @case ('carta') {
+      <app-page-header
+        title="Carta y nueva comanda"
+        description="Selecciona productos y registra pedidos directamente en cocina."
+      />
+      <section class="order-layout">
+        <div class="product-grid">
+          @for (product of products(); track product.id) {
+            <article
+              class="product-card"
+              [class.sold-out]="!product.disponible || product.stock === 0"
+            >
+              <div class="product-image">{{ product.nombre.slice(0, 1) }}</div>
+              <div>
+                <h3>{{ product.nombre }}</h3>
+                <p>{{ product.descripcion || 'Preparación de la casa' }}</p>
+                <small>Stock: {{ product.stock }}</small>
+              </div>
+              <strong>{{ product.precio | currency: 'PEN' : 'S/ ' }}</strong>
+              <app-ui-button (click)="add(product)">Agregar</app-ui-button>
+            </article>
+          } @empty {
+            <div class="state">No hay productos disponibles.</div>
+          }
+        </div>
+        <aside class="cart">
+          <h2>
+            Nueva comanda <span>{{ cart().length }} items</span>
+          </h2>
+          <form [formGroup]="orderForm">
+            <label
+              >Modalidad<select formControlName="tipoPedido">
+                <option value="COMEDOR">Salón</option>
+                <option value="LLEVAR">Para llevar</option>
+                <option value="DELIVERY">Delivery</option>
+              </select></label
+            >
+            @if (orderForm.controls.tipoPedido.value === 'COMEDOR') {
+              <label
+                >Mesa<select formControlName="mesaId">
+                  <option [ngValue]="0">Selecciona mesa</option>
+                  @for (table of tables(); track table.id) {
+                    @if (table.estado === 'LIBRE') {
+                      <option [ngValue]="table.id">
+                        {{ table.numero }} · {{ table.capacidad }} pax
+                      </option>
+                    }
+                  }
+                </select></label
+              >
+            }
+            <label
+              >Mozo<select formControlName="mozoId">
+                <option [ngValue]="0">Selecciona responsable</option>
+                @for (waiter of waiters(); track waiter.id) {
+                  <option [ngValue]="waiter.id">{{ waiter.nombre }} {{ waiter.apellido }}</option>
+                }
+              </select></label
+            >
+            <label
+              >Cliente<select formControlName="clienteId">
+                <option [ngValue]="0">Cliente general</option>
+                @for (client of clients(); track client.id) {
+                  <option [ngValue]="client.id">{{ client.nombre }}</option>
+                }
+              </select></label
+            >
+          </form>
+          <div class="cart-items">
+            @for (item of cart(); track item.producto.id) {
+              <div>
+                <span>{{ item.producto.nombre }}</span
+                ><button (click)="changeQuantity(item.producto.id, -1)">−</button
+                ><b>{{ item.cantidad }}</b
+                ><button (click)="changeQuantity(item.producto.id, 1)">+</button
+                ><strong>{{
+                  item.producto.precio * item.cantidad | currency: 'PEN' : 'S/ '
+                }}</strong>
+              </div>
+            } @empty {
+              <p>La comanda está vacía.</p>
+            }
+          </div>
+          <footer>
+            <span>Total</span><strong>{{ total() | currency: 'PEN' : 'S/ ' }}</strong>
+          </footer>
+          <app-ui-button (click)="submitOrder()">{{
+            saving() ? 'Registrando…' : 'Enviar a cocina'
+          }}</app-ui-button>
+        </aside>
+      </section>
+    }
+    @case ('mesas') {
+      <app-page-header
+        title="Salón y mesas"
+        description="Consulta disponibilidad y organiza la atención del turno."
+      />
+      <section class="table-grid">
+        @for (table of tables(); track table.id) {
+          <article class="table-card">
+            <app-status-badge [label]="table.estado" [tone]="tone(table.estado)" />
+            <h2>{{ table.numero }}</h2>
+            <p>{{ table.ubicacion }} · {{ table.capacidad }} personas</p>
+            <label
+              >Estado<select [value]="table.estado" (change)="updateTable(table, $event)">
+                <option value="LIBRE">Libre</option>
+                <option value="OCUPADA">Ocupada</option>
+                <option value="RESERVADA">Reservada</option>
+                <option value="MANTENIMIENTO">Mantenimiento</option>
+              </select></label
+            >
+          </article>
+        } @empty {
+          <div class="state">No hay mesas configuradas.</div>
+        }
+      </section>
+    }
+    @case ('pedidos') {
+      <app-page-header
+        title="Pedidos y cocina"
+        description="Da seguimiento al estado de cada comanda en tiempo real."
+      />
+      <section class="orders-list">
+        @for (order of orders(); track order.id) {
+          <article>
+            <div>
+              <app-status-badge [label]="order.estado" [tone]="tone(order.estado)" />
+              <h2>{{ order.numeroPedido }}</h2>
+              <p>
+                {{ order.mesa?.numero || order.tipoPedido }} ·
+                {{ order.mozo?.nombre || 'Sin mozo' }} · {{ order.cliente || 'Cliente general' }}
+              </p>
+              <small>{{ order.fechaHora | date: 'short' }}</small>
+            </div>
+            <div class="order-total">
+              <strong>{{ order.total | currency: 'PEN' : 'S/ ' }}</strong>
+              @if (order.estado !== 'COBRADO' && order.estado !== 'CANCELADO') {
+                <app-ui-button (click)="nextState(order)">Avanzar estado</app-ui-button>
+              }
+            </div>
+          </article>
+        } @empty {
+          <div class="state">No hay pedidos en curso.</div>
+        }
+      </section>
+    }
+    @case ('clientes') {
+      <app-page-header
+        title="Clientes"
+        description="Registra y consulta clientes para una atención más ágil."
+      />
+      <section class="clients-layout">
+        <form class="client-form" [formGroup]="clientForm" (ngSubmit)="createClient()">
+          <h2>Nuevo cliente</h2>
+          <label>Nombre<input formControlName="nombre" placeholder="Nombre o razón social" /></label
+          ><label
+            >Documento<select formControlName="tipoDocumento">
+              <option>DNI</option>
+              <option>RUC</option>
+            </select></label
+          ><label>Número<input formControlName="numeroDocumento" /></label
+          ><label>Teléfono<input formControlName="telefono" /></label
+          ><label>Correo<input formControlName="email" type="email" /></label
+          ><app-ui-button type="submit">Registrar cliente</app-ui-button>
+        </form>
+        <div class="clients-list">
+          @for (client of clients(); track client.id) {
+            <article>
+              <span>{{ client.nombre.slice(0, 1) }}</span>
+              <div>
+                <h3>{{ client.nombre }}</h3>
+                <p>
+                  {{ client.numeroDocumento || 'Sin documento' }} ·
+                  {{ client.telefono || 'Sin teléfono' }}
+                </p>
+              </div>
+            </article>
+          } @empty {
+            <div class="state">Aún no hay clientes registrados.</div>
+          }
+        </div>
+      </section>
+    }
+  }
+}

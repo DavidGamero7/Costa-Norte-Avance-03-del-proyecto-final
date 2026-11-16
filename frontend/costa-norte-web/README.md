@@ -29,4 +29,4 @@ npm test
 - `features/administracion`: personal, productos, caja y usuarios.
 - `environments`: URL de backend por ambiente.
 
-La base de rutas, sistema visual y autenticación JWT están creados. La siguiente etapa implementará carta, comandas, salón, pedidos y clientes.
+La base de rutas, sistema visual, autenticación JWT y operación diaria están creados. La siguiente etapa implementará administración de personal, carta, caja, usuarios y actividad.

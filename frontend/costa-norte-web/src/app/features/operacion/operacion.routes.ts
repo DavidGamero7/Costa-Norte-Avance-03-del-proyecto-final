@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
-import { FeaturePlaceholderComponent } from '../../shared/components/feature-placeholder/feature-placeholder.component';
+import { OperacionPageComponent } from './pages/operacion-page.component';
 
 export const OPERACION_ROUTES: Routes = [
   {
     path: 'carta-pedido',
-    component: FeaturePlaceholderComponent,
-    data: { title: 'Carta y nueva comanda' },
+    component: OperacionPageComponent,
+    data: { screen: 'carta' },
   },
-  { path: 'mesas', component: FeaturePlaceholderComponent, data: { title: 'Salón y mesas' } },
-  { path: 'pedidos', component: FeaturePlaceholderComponent, data: { title: 'Pedidos y cocina' } },
-  { path: 'clientes', component: FeaturePlaceholderComponent, data: { title: 'Clientes' } },
+  { path: 'mesas', component: OperacionPageComponent, data: { screen: 'mesas' } },
+  { path: 'pedidos', component: OperacionPageComponent, data: { screen: 'pedidos' } },
+  { path: 'clientes', component: OperacionPageComponent, data: { screen: 'clientes' } },
 ];

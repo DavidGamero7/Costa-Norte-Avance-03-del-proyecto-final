@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 4: autenticación y navegación protegida completada.**
+**Migración Angular - Fase 5: operación diaria completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 5 - operación diaria.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 6 - administración.
 
 ## Fase 2 completada
 
@@ -103,6 +103,16 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 5
 - Se construyeron sidebar, cabecera y contenedor principal responsivos para operación y administración.
 - Se reemplazó el placeholder de Angular por un nuevo login visual Costa Norte sin RestoFlow POS, cuentas rápidas ni correos demo.
 - El login es intencionalmente visual en esta fase; su formulario, JWT, guards e interceptor se activarán en la Fase 4.
+- El build de producción de Angular finalizó correctamente.
+
+## Migración Angular - Fase 5 completada
+
+- Carta y nueva comanda consumen productos, mesas, mozos y clientes reales de la API.
+- La comanda permite agregar productos, ajustar cantidades, calcular total y enviarla a cocina.
+- Salón y mesas muestra disponibilidad y solicita los cambios de estado al backend.
+- Pedidos y cocina muestra comandas reales y permite avanzar solo por las transiciones controladas del servidor.
+- Clientes permite listar y registrar desde la interfaz con el usuario autenticado.
+- Se añadieron tipos y un servicio operativo único para centralizar las llamadas HTTP.
 - El build de producción de Angular finalizó correctamente.
 
 ## Migración Angular - Fase 4 completada

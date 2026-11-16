@@ -20,8 +20,9 @@
     <div class="sidebar-footer">
       <span class="avatar">{{ auth.session()?.email?.slice(0, 2)?.toUpperCase() }}</span>
       <div>
-        <strong>{{ auth.session()?.email }}</strong
-        ><small>{{ auth.hasAnyRole(['ROLE_ADMIN']) ? 'Administrador' : 'Operación' }}</small>
+        <strong>{{ auth.session()?.email }}</strong><small>{{
+          auth.hasAnyRole(['ROLE_ADMIN']) ? 'Administrador' : 'Operación'
+        }}</small>
       </div>
       <button type="button" (click)="logout()">Salir</button>
     </div>
