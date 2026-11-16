@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 4 - Autorización por rol y auditoría confiable: completada.**
+**Fase 5 - Pedidos, mesas e inventario: completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Fase 5 - Pedidos, mesas e inventario. Iniciarla solo con la señal expresa del usuario.
+Fase 6 - Caja, cobros y arqueo. Iniciarla solo con la señal expresa del usuario.
 
 ## Fase 2 completada
 
@@ -46,3 +46,12 @@ Fase 5 - Pedidos, mesas e inventario. Iniciarla solo con la señal expresa del u
 - Se eliminó `X-Usuario` y el campo de usuario enviado en solicitudes de caja.
 - La auditoría obtiene el actor desde el JWT validado por Spring Security, por lo que ya no acepta una identidad falsificada desde el navegador.
 - Se confirmó la compilación del backend sin ejecutar pruebas extensas ni modificar datos.
+
+## Fase 5 completada
+
+- La creación de pedidos valida tipo, mozo activo, mesa de salón, detalles, productos, disponibilidad y stock.
+- El stock se descuenta dentro de la misma transacción que registra el pedido, con bloqueo de producto para evitar sobreventa concurrente básica.
+- La cancelación y la eliminación permitida restituyen el stock; las mesas de salón se liberan al cancelar, cobrar o eliminar un pedido pendiente.
+- Se definieron transiciones válidas: pendiente → preparación/cancelado, preparación → servido/cancelado y servido → cobrado.
+- No se puede liberar manualmente una mesa mientras tenga pedidos activos.
+- Se validaron los flujos críticos de creación y cancelación: 2 pruebas aprobadas.

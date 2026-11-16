@@ -39,6 +39,11 @@ public class ApiExceptionHandler {
         return build(HttpStatus.CONFLICT, "El registro ya existe o infringe una regla de datos", Map.of());
     }
 
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity<ApiErrorDTO> handleBusinessRule(BusinessRuleException exception) {
+        return build(HttpStatus.CONFLICT, exception.getMessage(), Map.of());
+    }
+
     private ResponseEntity<ApiErrorDTO> build(HttpStatus status, String message, Map<String, String> fields) {
         return ResponseEntity.status(status).body(new ApiErrorDTO(
                 LocalDateTime.now(), status.value(), status.getReasonPhrase(), message, fields));

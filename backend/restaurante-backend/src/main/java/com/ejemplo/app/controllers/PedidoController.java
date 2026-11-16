@@ -55,12 +55,7 @@ public class PedidoController {
             @RequestParam Pedido.EstadoPedido estado,
             @RequestParam(required = false) String metodoPago
     ) {
-        try {
-            Pedido actualizado = pedidoService.cambiarEstado(id, estado, metodoPago, usuarioActual.email());
-            return ResponseEntity.ok(actualizado);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(pedidoService.cambiarEstado(id, estado, metodoPago, usuarioActual.email()));
     }
 
     @DeleteMapping("/{id}")
