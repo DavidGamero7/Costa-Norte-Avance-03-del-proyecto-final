@@ -1,0 +1,42 @@
+.button {
+  align-items: center;
+  border: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 800;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.75rem 1.1rem;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--cn-ocean) 35%, white);
+    outline-offset: 2px;
+  }
+}
+
+.button--primary {
+  background: var(--cn-ocean);
+  box-shadow: 0 10px 22px rgba(22, 125, 154, 0.2);
+  color: white;
+}
+.button--primary:hover {
+  background: var(--cn-navy);
+}
+.button--secondary {
+  background: var(--cn-sand);
+  color: var(--cn-navy);
+}
+.button--ghost {
+  background: transparent;
+  color: var(--cn-ocean);
+}

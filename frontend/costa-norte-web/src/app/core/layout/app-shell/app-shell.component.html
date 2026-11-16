@@ -1,0 +1,29 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/inicio"><span>✦</span><strong>Costa Norte</strong></a>
+    <p class="section-label">Operación</p>
+    <nav>
+      <a routerLink="/operacion/carta-pedido" routerLinkActive="active">Carta y comanda</a>
+      <a routerLink="/operacion/mesas" routerLinkActive="active">Salón y mesas</a>
+      <a routerLink="/operacion/pedidos" routerLinkActive="active">Pedidos y cocina</a>
+      <a routerLink="/operacion/clientes" routerLinkActive="active">Clientes</a>
+    </nav>
+    <p class="section-label">Administración</p>
+    <nav>
+      <a routerLink="/administracion/personal" routerLinkActive="active">Personal</a>
+      <a routerLink="/administracion/productos" routerLinkActive="active">Productos y carta</a>
+      <a routerLink="/administracion/caja" routerLinkActive="active">Caja y movimientos</a>
+      <a routerLink="/administracion/usuarios" routerLinkActive="active">Usuarios y actividad</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="avatar">CN</span>
+      <div><strong>Sesión Costa Norte</strong><small>Perfil disponible en Fase 4</small></div>
+    </div>
+  </aside>
+  <section class="content">
+    <header class="topbar">
+      <span>Gestión gastronómica</span><span class="topbar-dot">Entorno de desarrollo</span>
+    </header>
+    <main><router-outlet /></main>
+  </section>
+</div>

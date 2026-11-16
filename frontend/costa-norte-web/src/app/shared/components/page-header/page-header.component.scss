@@ -1,0 +1,22 @@
+header {
+  display: grid;
+  gap: 0.35rem;
+}
+p {
+  color: var(--cn-ocean);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin: 0;
+  text-transform: uppercase;
+}
+h1 {
+  color: var(--cn-navy);
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  margin: 0;
+}
+span {
+  color: var(--cn-muted);
+  max-width: 44rem;
+}

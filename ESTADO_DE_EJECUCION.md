@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 2: proyecto y base técnica completada.**
+**Migración Angular - Fase 3: sistema de diseño y layout principal completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 3 - sistema de diseño y layout principal.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 4 - autenticación y navegación protegida.
 
 ## Fase 2 completada
 
@@ -95,3 +95,12 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 3
 - Se añadieron `core`, `shared`, `features` y entornos para centralizar la URL del backend (`http://localhost:8081` en desarrollo).
 - Se dejó `HttpClient`, control de formato con Prettier y scripts de inicio, build, test y lint.
 - El build de producción finalizó correctamente; todavía no hay layout final ni conexión funcional de login, conforme al orden de las fases.
+
+## Migración Angular - Fase 3 completada
+
+- Se creó el sistema visual Costa Norte: azul profundo, océano, menta, coral, arena y tipografía editorial para marca.
+- Se implementaron botones, etiquetas de estado y encabezados de página reutilizables.
+- Se construyeron sidebar, cabecera y contenedor principal responsivos para operación y administración.
+- Se reemplazó el placeholder de Angular por un nuevo login visual Costa Norte sin RestoFlow POS, cuentas rápidas ni correos demo.
+- El login es intencionalmente visual en esta fase; su formulario, JWT, guards e interceptor se activarán en la Fase 4.
+- El build de producción de Angular finalizó correctamente.

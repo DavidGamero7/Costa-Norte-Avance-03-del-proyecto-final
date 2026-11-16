@@ -29,4 +29,4 @@ npm test
 - `features/administracion`: personal, productos, caja y usuarios.
 - `environments`: URL de backend por ambiente.
 
-La base de rutas y estilos globales está creada. La interfaz visual completa empieza en la Fase Angular 3 y la autenticación real en la Fase Angular 4.
+La base de rutas, sistema visual y layout ya están creados. La autenticación real comienza en la Fase Angular 4.
