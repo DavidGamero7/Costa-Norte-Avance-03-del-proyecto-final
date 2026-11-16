@@ -31,10 +31,15 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterAfter(jwtAuthorizationFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                        // Archivos estáticos del Frontend (React/Vite en resources/static)
+                        // Archivos y rutas públicas de la SPA Angular Costa Norte.
+                        // La interfaz decide qué mostrar; la API valida el permiso real.
                         .requestMatchers(
                                 "/",
                                 "/index.html",
+                                "/login",
+                                "/operacion/**",
+                                "/administracion/**",
+                                "/acceso-restringido",
                                 "/assets/**",
                                 "/*.js",
                                 "/*.css",

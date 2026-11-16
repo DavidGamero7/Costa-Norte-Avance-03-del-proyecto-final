@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 8: pruebas esenciales y validación técnica completadas.**
+**Migración Angular - Fase 9: entrega integrada completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 9 - build e integración de despliegue.
+Las ocho fases de corrección de backend y las nueve fases de migración Angular están completadas.
 
 ## Fase 2 completada
 
@@ -149,3 +149,11 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 9
 - Se validaron los permisos declarados para operación y administración, además del manejo controlado de mensajes de error de la API.
 - La compilación de producción fue aprobada durante la Fase 7 y se mantiene como validación técnica vigente.
 - La revisión visual automatizada no pudo ejecutarse porque el navegador local está deshabilitado en este entorno; queda como comprobación manual breve antes de la entrega, sin afectar la base de datos ni el código.
+
+## Migración Angular - Fase 9 completada
+
+- Se eligió la entrega integrada: Angular se compila en archivos estáticos y Spring Boot los sirve desde el mismo origen.
+- Se creó `build-integrated.ps1`, que compila Angular y copia solo su resultado a los recursos estáticos del backend; no ejecuta migraciones ni toca MySQL.
+- Spring Boot reconoce las rutas internas de Angular al recargarlas y mantiene a la API como autoridad real de autenticación y permisos.
+- Se documentó el arranque, desarrollo y entrega en `GUIA_DESPLIEGUE_COSTA_NORTE.md`.
+- La compilación de Angular fue aprobada y el JAR de Spring Boot contiene `index.html` y el controlador SPA.
