@@ -19,20 +19,37 @@
       <p class="eyebrow">Bienvenido</p>
       <h2>Ingresa a Costa Norte</h2>
       <p class="helper">Usa las credenciales entregadas por la administración.</p>
-      <form>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <label
           >Correo o usuario<input
             autocomplete="username"
+            formControlName="user"
             placeholder="correo@restaurante.pe"
             type="text"
         /></label>
+        @if (form.controls.user.touched && form.controls.user.invalid) {
+          <small>Ingresa tu correo o usuario.</small>
+        }
         <label
-          >Contraseña<input autocomplete="current-password" placeholder="••••••••" type="password"
+          >Contraseña<input
+            autocomplete="current-password"
+            formControlName="password"
+            placeholder="••••••••"
+            type="password"
         /></label>
-        <app-ui-button>Ingresar al sistema <span aria-hidden="true">→</span></app-ui-button>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small>La contraseña debe tener al menos 6 caracteres.</small>
+        }
+        @if (errorMessage(); as message) {
+          <p class="form-error" role="alert">{{ message }}</p>
+        }
+        <app-ui-button type="submit"
+          >{{ isSubmitting() ? 'Verificando acceso…' : 'Ingresar al sistema' }}
+          <span aria-hidden="true">→</span></app-ui-button
+        >
       </form>
       <p class="notice">
-        El acceso seguro y la conexión al servidor se activarán en la siguiente fase.
+        Tu sesión utiliza acceso seguro con permisos asignados por administración.
       </p>
     </div>
   </section>

@@ -29,4 +29,4 @@ npm test
 - `features/administracion`: personal, productos, caja y usuarios.
 - `environments`: URL de backend por ambiente.
 
-La base de rutas, sistema visual y layout ya están creados. La autenticación real comienza en la Fase Angular 4.
+La base de rutas, sistema visual y autenticación JWT están creados. La siguiente etapa implementará carta, comandas, salón, pedidos y clientes.

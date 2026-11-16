@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 3: sistema de diseño y layout principal completada.**
+**Migración Angular - Fase 4: autenticación y navegación protegida completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 4 - autenticación y navegación protegida.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 5 - operación diaria.
 
 ## Fase 2 completada
 
@@ -103,4 +103,14 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 4
 - Se construyeron sidebar, cabecera y contenedor principal responsivos para operación y administración.
 - Se reemplazó el placeholder de Angular por un nuevo login visual Costa Norte sin RestoFlow POS, cuentas rápidas ni correos demo.
 - El login es intencionalmente visual en esta fase; su formulario, JWT, guards e interceptor se activarán en la Fase 4.
+- El build de producción de Angular finalizó correctamente.
+
+## Migración Angular - Fase 4 completada
+
+- El login Costa Norte consume `POST /api/users/login` y ya no utiliza cuentas, tokens ni datos locales simulados.
+- La sesión se mantiene en `sessionStorage` durante la ventana activa; cerrar sesión la elimina.
+- Se añadió interceptor para enviar el JWT real en todas las solicitudes protegidas.
+- Se crearon guards de autenticación, perfil operativo, administrador, visitante y una pantalla de acceso restringido.
+- Sidebar y cabecera muestran la identidad de la sesión y ocultan administración para roles no administradores.
+- El formulario muestra validaciones, credenciales inválidas, falta de conexión y redirección segura tras login.
 - El build de producción de Angular finalizó correctamente.

@@ -153,6 +153,20 @@ input:focus {
   border-color: var(--cn-ocean);
   box-shadow: 0 0 0 3px rgba(22, 125, 154, 0.12);
 }
+.form-error {
+  background: #fce4df;
+  border-radius: 0.65rem;
+  color: #ad3d2c;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: -0.35rem 0 0;
+  padding: 0.7rem 0.8rem;
+}
+small {
+  color: #ad3d2c;
+  font-size: 0.78rem;
+  margin: -0.65rem 0 0;
+}
 @media (max-width: 820px) {
   .login-page {
     grid-template-columns: 1fr;

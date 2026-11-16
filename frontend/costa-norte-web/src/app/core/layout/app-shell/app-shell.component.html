@@ -8,16 +8,22 @@
       <a routerLink="/operacion/pedidos" routerLinkActive="active">Pedidos y cocina</a>
       <a routerLink="/operacion/clientes" routerLinkActive="active">Clientes</a>
     </nav>
-    <p class="section-label">Administración</p>
-    <nav>
-      <a routerLink="/administracion/personal" routerLinkActive="active">Personal</a>
-      <a routerLink="/administracion/productos" routerLinkActive="active">Productos y carta</a>
-      <a routerLink="/administracion/caja" routerLinkActive="active">Caja y movimientos</a>
-      <a routerLink="/administracion/usuarios" routerLinkActive="active">Usuarios y actividad</a>
-    </nav>
+    @if (auth.hasAnyRole(['ROLE_ADMIN'])) {
+      <p class="section-label">Administración</p>
+      <nav>
+        <a routerLink="/administracion/personal" routerLinkActive="active">Personal</a>
+        <a routerLink="/administracion/productos" routerLinkActive="active">Productos y carta</a>
+        <a routerLink="/administracion/caja" routerLinkActive="active">Caja y movimientos</a>
+        <a routerLink="/administracion/usuarios" routerLinkActive="active">Usuarios y actividad</a>
+      </nav>
+    }
     <div class="sidebar-footer">
-      <span class="avatar">CN</span>
-      <div><strong>Sesión Costa Norte</strong><small>Perfil disponible en Fase 4</small></div>
+      <span class="avatar">{{ auth.session()?.email?.slice(0, 2)?.toUpperCase() }}</span>
+      <div>
+        <strong>{{ auth.session()?.email }}</strong
+        ><small>{{ auth.hasAnyRole(['ROLE_ADMIN']) ? 'Administrador' : 'Operación' }}</small>
+      </div>
+      <button type="button" (click)="logout()">Salir</button>
     </div>
   </aside>
   <section class="content">
