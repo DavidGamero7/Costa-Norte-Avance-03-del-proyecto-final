@@ -50,7 +50,7 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body(Map.of("error", "El usuario no tiene un rol de acceso asignado."));
         }
-        return ResponseEntity.ok(new AuthResponseDTO(usuario.getEmail(), jwtUtils.getJWTToken(usuario.getEmail(), roles)));
+        return ResponseEntity.ok(new AuthResponseDTO(usuario.getEmail(), jwtUtils.getJWTToken(usuario.getEmail(), roles), roles));
     }
 
     @PostMapping("/api/users")

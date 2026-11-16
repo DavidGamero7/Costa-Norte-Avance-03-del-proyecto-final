@@ -79,6 +79,7 @@ class UserControllerTest {
         assertNotNull(response);
         assertEquals("sebas@desweb.pe", response.getUser());
         assertEquals("Bearer fake-token", response.getToken());
+        assertEquals(List.of("ROLE_USER"), response.getRoles());
         verify(jwtUtils).getJWTToken("sebas@desweb.pe", List.of("ROLE_USER"));
     }
 

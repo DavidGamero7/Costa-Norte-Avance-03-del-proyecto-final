@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 6 - Caja, cobros y arqueo: completada.**
+**Fase 7 - Integración transitoria de interfaz y API: completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Fase 7 - Integración transitoria de interfaz y API. Iniciarla solo con la señal expresa del usuario.
+Fase 8 - Pruebas, documentación y preparación de entrega. Iniciarla solo con la señal expresa del usuario.
 
 ## Fase 2 completada
 
@@ -64,3 +64,11 @@ Fase 7 - Integración transitoria de interfaz y API. Iniciarla solo con la seña
 - Se añadió el arqueo consultable con monto esperado, contado y diferencia; considera efectivo inicial, ventas en efectivo e ingresos/egresos en efectivo.
 - La apertura y el cierre validan montos, impiden duplicar una caja abierta y registran la diferencia en auditoría.
 - Se validaron asociación de cobro y cálculo de arqueo: 2 pruebas aprobadas.
+
+## Fase 7 completada
+
+- La interfaz temporal queda forzada a usar la API real en lugar de datos y tokens simulados cuando se ejecute fuera de `localhost`.
+- Se eliminó el envío del encabezado legado `X-Usuario`; la identidad continúa proviniendo exclusivamente del JWT.
+- El login ahora devuelve los roles reales junto al token, preservando el acceso administrador de la interfaz.
+- Se actualizó el título HTML a Costa Norte y se documentó el contrato estable en `backend/CONTRATO_API_V1.md`.
+- Se validó el contrato de login y roles: 3 pruebas aprobadas.

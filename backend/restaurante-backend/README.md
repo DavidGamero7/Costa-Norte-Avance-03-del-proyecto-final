@@ -20,9 +20,13 @@ También puedes crear `src/main/resources/application-local.properties`; este ar
 - Crear un respaldo antes de cualquier migración.
 - Añadir cambios de esquema mediante migraciones versionadas en `../../database/migrations`.
 
+## Contrato para frontend
+
+El contrato temporal que consumirá Angular está documentado en [`../CONTRATO_API_V1.md`](../CONTRATO_API_V1.md). La interfaz empaquetada actual se conserva solo como puente visual; siempre debe usar la API real.
+
 ## Módulos actuales
 
-Clientes, productos, categorías, pedidos, mesas, mozos, caja, movimientos, auditoría y usuarios. Las fases posteriores estabilizarán seguridad, permisos, inventario y caja antes de la integración Angular.
+Clientes, productos, categorías, pedidos, mesas, mozos, caja, movimientos, auditoría y usuarios. Las fases 1 a 7 ya estabilizaron seguridad, permisos, inventario, caja e integración temporal antes de Angular.
 
 ---
 
@@ -47,7 +51,6 @@ Clientes, productos, categorías, pedidos, mesas, mozos, caja, movimientos, audi
 4. **Acceder a los servicios:**
    - **Servidor REST:** `http://localhost:8080`
    - **Swagger UI:** `http://localhost:8080/swagger-ui/index.html`
-   - **Consola H2:** `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:restaurantedb`, User: `sa`, Password: vacía)
 
 ---
 
