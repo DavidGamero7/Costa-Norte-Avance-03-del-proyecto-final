@@ -1,0 +1,11 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+src/main/resources/application-local.properties
+
+# Salidas de compilación e IDE
+target/
+.vscode/
+.idea/
+*.iml

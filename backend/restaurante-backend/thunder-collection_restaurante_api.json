@@ -1,0 +1,650 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Restaurante POS - Spring Boot Backend API",
+  "dateExported": "2026-10-13T00:16:10.156Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "folder-auth",
+      "name": "🔐 0. Autenticación & JWT (Avance 2)",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 5000
+    },
+    {
+      "_id": "folder-usuarios",
+      "name": "👤 1. Usuarios & JPQL (Avance 2)",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 8000
+    },
+    {
+      "_id": "folder-productos",
+      "name": "📦 2. Productos",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "folder-pedidos",
+      "name": "🧾 2. Pedidos & Comandas",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "folder-cierre",
+      "name": "💵 3. Cierre de Caja (POS)",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "folder-auditoria",
+      "name": "🔍 4. Auditoría & Trazabilidad",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "folder-categorias",
+      "name": "🏷️ 5. Categorías",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 50000
+    },
+    {
+      "_id": "folder-mesas",
+      "name": "🪑 6. Mesas",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 60000
+    },
+    {
+      "_id": "folder-mozos",
+      "name": "🤵 7. Mozos",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 70000
+    },
+    {
+      "_id": "folder-clientes",
+      "name": "👥 8. Clientes",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 80000
+    },
+    {
+      "_id": "folder-movimientos-caja",
+      "name": "💰 9. Movimientos de Caja",
+      "containerId": "",
+      "created": "2026-10-13T00:16:10.156Z",
+      "sortNum": 90000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "req-auth-login",
+      "colId": "col-restaurante",
+      "containerId": "folder-auth",
+      "name": "POST /user - Autenticar y Obtener Token Bearer",
+      "url": "http://localhost:8080/user",
+      "method": "POST",
+      "sortNum": 1000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"user\": \"sebas\",\n  \"password\": \"pwd\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-auth-hello-403",
+      "colId": "col-restaurante",
+      "containerId": "folder-auth",
+      "name": "GET /hello - Sin Token JWT (403 Forbidden)",
+      "url": "http://localhost:8080/hello",
+      "method": "GET",
+      "sortNum": 2000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-auth-hello-200",
+      "colId": "col-restaurante",
+      "containerId": "folder-auth",
+      "name": "GET /hello - Con Token Bearer (200 OK Hello World)",
+      "url": "http://localhost:8080/hello",
+      "method": "GET",
+      "sortNum": 3000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJzZWJhcyJ9.sig"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-user-get-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-usuarios",
+      "name": "GET /api/users - Listar Todos los Usuarios",
+      "url": "http://localhost:8080/api/users",
+      "method": "GET",
+      "sortNum": 4000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJyYW1lc2gifQ.sig"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-user-post-create",
+      "colId": "col-restaurante",
+      "containerId": "folder-usuarios",
+      "name": "POST /api/users - Crear Usuario (201 Created)",
+      "url": "http://localhost:8080/api/users",
+      "method": "POST",
+      "sortNum": 5000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJyYW1lc2gifQ.sig"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"ramesh\",\n  \"lastName\": \"fadatare\",\n  \"email\": \"ramesh@gmail.com\",\n  \"password\": \"password123\",\n  \"edad\": 32\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-user-jpql-nombre",
+      "colId": "col-restaurante",
+      "containerId": "folder-usuarios",
+      "name": "GET /api/users/buscar?nombre=Sebas (JPQL ?1)",
+      "url": "http://localhost:8080/api/users/buscar?nombre=Sebas",
+      "method": "GET",
+      "sortNum": 6000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJzZWJhcyJ9.sig"
+        }
+      ]
+    },
+    {
+      "_id": "req-user-jpql-mayores",
+      "colId": "col-restaurante",
+      "containerId": "folder-usuarios",
+      "name": "GET /api/users/mayores?edad=21 (JPQL :edad)",
+      "url": "http://localhost:8080/api/users/mayores?edad=21",
+      "method": "GET",
+      "sortNum": 7000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJzZWJhcyJ9.sig"
+        }
+      ]
+    },
+    {
+      "_id": "req-prod-get",
+      "colId": "col-restaurante",
+      "containerId": "folder-productos",
+      "name": "Listar Todos los Productos",
+      "url": "http://localhost:8080/api/productos",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-prod-post",
+      "colId": "col-restaurante",
+      "containerId": "folder-productos",
+      "name": "Crear Producto",
+      "url": "http://localhost:8080/api/productos",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Usuario",
+          "value": "ADMIN"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Pollo a la Brasa 1/4\",\n  \"descripcion\": \"Cuarto de pollo a la brasa con papas fritas y ensalada clásica\",\n  \"precio\": 26.5,\n  \"categoria\": {\n    \"id\": 1\n  },\n  \"stock\": 50,\n  \"disponible\": true,\n  \"imagenUrl\": \"https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-prod-put",
+      "colId": "col-restaurante",
+      "containerId": "folder-productos",
+      "name": "Actualizar Producto por ID",
+      "url": "http://localhost:8080/api/productos/1",
+      "method": "PUT",
+      "sortNum": 30000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Usuario",
+          "value": "ADMIN"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Lomo Saltado Premium\",\n  \"descripcion\": \"Lomo fino flameado con pisco quebranta y papas amarillas\",\n  \"precio\": 42,\n  \"categoria\": {\n    \"id\": 1\n  },\n  \"stock\": 40,\n  \"disponible\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-prod-delete",
+      "colId": "col-restaurante",
+      "containerId": "folder-productos",
+      "name": "Eliminar Producto",
+      "url": "http://localhost:8080/api/productos/8",
+      "method": "DELETE",
+      "sortNum": 40000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "X-Usuario",
+          "value": "ADMIN"
+        }
+      ]
+    },
+    {
+      "_id": "req-ped-get",
+      "colId": "col-restaurante",
+      "containerId": "folder-pedidos",
+      "name": "Listar Pedidos",
+      "url": "http://localhost:8080/api/pedidos",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-ped-post",
+      "colId": "col-restaurante",
+      "containerId": "folder-pedidos",
+      "name": "Crear Pedido / Comanda",
+      "url": "http://localhost:8080/api/pedidos",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Usuario",
+          "value": "CARLOS_MOZO"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"mesa\": {\n    \"id\": 1\n  },\n  \"mozo\": {\n    \"id\": 1\n  },\n  \"cliente\": \"Gonzalo Vargas\",\n  \"tipoPedido\": \"COMEDOR\",\n  \"estado\": \"PENDIENTE\",\n  \"detalles\": [\n    {\n      \"producto\": {\n        \"id\": 1\n      },\n      \"cantidad\": 2,\n      \"precioUnitario\": 38.5,\n      \"notas\": \"Término 3/4\"\n    },\n    {\n      \"producto\": {\n        \"id\": 5\n      },\n      \"cantidad\": 1,\n      \"precioUnitario\": 15,\n      \"notas\": \"Con hielo aparte\"\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-ped-patch",
+      "colId": "col-restaurante",
+      "containerId": "folder-pedidos",
+      "name": "Cambiar Estado Pedido / Cobro",
+      "url": "http://localhost:8080/api/pedidos/1/estado?estado=COBRADO&metodoPago=TARJETA",
+      "method": "PATCH",
+      "sortNum": 30000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "X-Usuario",
+          "value": "CAJERO"
+        }
+      ]
+    },
+    {
+      "_id": "req-caja-actual",
+      "colId": "col-restaurante",
+      "containerId": "folder-cierre",
+      "name": "Consultar Caja Abierta Actual",
+      "url": "http://localhost:8080/api/cierre-caja/actual",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-caja-abrir",
+      "colId": "col-restaurante",
+      "containerId": "folder-cierre",
+      "name": "Abrir Turno de Caja",
+      "url": "http://localhost:8080/api/cierre-caja/abrir",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"montoInicial\": 250,\n  \"usuario\": \"ADMIN_CAJA\",\n  \"observaciones\": \"Apertura de turno regular\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-caja-cerrar",
+      "colId": "col-restaurante",
+      "containerId": "folder-cierre",
+      "name": "Cerrar Caja (Arqueo Final)",
+      "url": "http://localhost:8080/api/cierre-caja/1/cerrar",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"montoFinal\": 700.5,\n  \"usuario\": \"ADMIN_CAJA\",\n  \"observaciones\": \"Cierre conforme sin descuadres\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-audit-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-auditoria",
+      "name": "Listar Logs de Auditoría",
+      "url": "http://localhost:8080/api/auditoria",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-audit-filter",
+      "colId": "col-restaurante",
+      "containerId": "folder-auditoria",
+      "name": "Filtrar Auditoría por Módulo PEDIDOS",
+      "url": "http://localhost:8080/api/auditoria?modulo=PEDIDOS",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-cat-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-categorias",
+      "name": "Listar Categorías",
+      "url": "http://localhost:8080/api/categorias",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-cat-post",
+      "colId": "col-restaurante",
+      "containerId": "folder-categorias",
+      "name": "Crear Categoría",
+      "url": "http://localhost:8080/api/categorias",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Guarniciones & Extras\",\n  \"descripcion\": \"Porciones extra de arroz, papas fritas y salsas de la casa\",\n  \"activo\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-mesa-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-mesas",
+      "name": "Listar Mesas",
+      "url": "http://localhost:8080/api/mesas",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-mozo-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-mozos",
+      "name": "Listar Mozos Activos",
+      "url": "http://localhost:8080/api/mozos",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-mozo-post",
+      "colId": "col-restaurante",
+      "containerId": "folder-mozos",
+      "name": "Registrar Nuevo Mozo",
+      "url": "http://localhost:8080/api/mozos",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Rodrigo\",\n  \"apellido\": \"Salazar\",\n  \"codigo\": \"MZ-104\",\n  \"telefono\": \"977112233\",\n  \"activo\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-cli-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-clientes",
+      "name": "Listar Clientes / Buscar",
+      "url": "http://localhost:8080/api/clientes",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-cli-post",
+      "colId": "col-restaurante",
+      "containerId": "folder-clientes",
+      "name": "Registrar Nuevo Cliente",
+      "url": "http://localhost:8080/api/clientes",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Usuario",
+          "value": "ADMIN"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Inversiones Peruanas SAC\",\n  \"tipoDocumento\": \"RUC\",\n  \"numeroDocumento\": \"20556677889\",\n  \"telefono\": \"015554321\",\n  \"email\": \"contacto@inversiones.pe\",\n  \"direccion\": \"Av. Rivera Navarrete 501, San Isidro\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-mov-all",
+      "colId": "col-restaurante",
+      "containerId": "folder-movimientos-caja",
+      "name": "Listar Movimientos de Caja",
+      "url": "http://localhost:8080/api/movimientos-caja",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req-mov-post",
+      "colId": "col-restaurante",
+      "containerId": "folder-movimientos-caja",
+      "name": "Registrar Ingreso/Egreso de Caja",
+      "url": "http://localhost:8080/api/movimientos-caja",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-10-13T00:16:10.156Z",
+      "modified": "2026-10-13T00:16:10.156Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Usuario",
+          "value": "ADMIN_CAJA"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"tipoMovimiento\": \"EGRESO\",\n  \"monto\": 25,\n  \"motivo\": \"Compra de bolsas de hielo para coctelería\",\n  \"metodoPago\": \"EFECTIVO\"\n}",
+        "form": []
+      }
+    }
+  ]
+}

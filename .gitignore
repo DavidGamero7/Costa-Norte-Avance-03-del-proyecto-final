@@ -1,0 +1,5 @@
+# Registros temporales de ejecución
+*.log
+
+# Salidas de compilación de los subproyectos
+**/target/
