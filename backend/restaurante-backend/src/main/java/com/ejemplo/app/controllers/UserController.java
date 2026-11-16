@@ -18,7 +18,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -43,13 +42,15 @@ public class UserController {
                     .body(Map.of("error", "Usuario o contraseña incorrectos."));
         }
 
-        // La lectura de roles directamente desde la base se consolida en la Fase 3.
-        List<String> roles = new ArrayList<>(List.of("ROLE_USER"));
-        if ("admin".equalsIgnoreCase(username) || "ramesh".equalsIgnoreCase(username)
-                || username.toLowerCase().contains("admin")) {
-            roles.add("ROLE_ADMIN");
+        List<String> roles = usuario.getRoles().stream()
+                .filter(role -> role != null && !role.isBlank())
+                .sorted()
+                .toList();
+        if (roles.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", "El usuario no tiene un rol de acceso asignado."));
         }
-        return ResponseEntity.ok(new AuthResponseDTO(username, jwtUtils.getJWTToken(username, roles)));
+        return ResponseEntity.ok(new AuthResponseDTO(usuario.getEmail(), jwtUtils.getJWTToken(usuario.getEmail(), roles)));
     }
 
     @PostMapping("/api/users")

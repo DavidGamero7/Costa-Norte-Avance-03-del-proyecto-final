@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 2 - Contratos seguros de usuario y API: completada.**
+**Fase 3 - Autenticación JWT basada en datos reales: completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Fase 3 - Autenticación JWT basada en datos reales. Iniciarla solo con la señal expresa del usuario.
+Fase 4 - Autorización por rol y auditoría confiable. Iniciarla solo con la señal expresa del usuario.
 
 ## Fase 2 completada
 
@@ -29,4 +29,11 @@ Fase 3 - Autenticación JWT basada en datos reales. Iniciarla solo con la señal
 - Se añadió manejo uniforme para datos inválidos, recursos no encontrados, cuerpos JSON inválidos y conflictos de datos.
 - Se corrigió y ejecutó la prueba afectada de usuarios: 3 pruebas aprobadas.
 
-Los roles del token siguen siendo una corrección pendiente de la Fase 3; no se modificaron en esta fase para respetar el orden del plan.
+## Fase 3 completada
+
+- Se confirmó que el esquema existente ya cuenta con los roles persistidos en `user_roles`; no fue necesaria una migración ni una modificación de datos.
+- El login dejó de asignar roles según el nombre escrito por la persona.
+- El JWT ahora se genera con el correo del usuario autenticado y con los roles reales recuperados de la base de datos.
+- Se bloquea el acceso si el usuario no posee un rol asignado.
+- Los tokens inválidos o vencidos se responden como no autorizados, sin revelar detalles internos.
+- Se ejecutó una única prueba focalizada de usuarios: 3 pruebas aprobadas.

@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
 
 class UserControllerTest {
 
@@ -69,15 +70,16 @@ class UserControllerTest {
         User sebas = user(2L, "Sebas", "sebas@desweb.pe", "$2a$10$encoded");
         when(userService.buscarPorEmail("sebas")).thenReturn(sebas);
         when(passwordEncoder.matches("pwd", "$2a$10$encoded")).thenReturn(true);
-        when(jwtUtils.getJWTToken(eq("sebas"), any())).thenReturn("Bearer fake-token");
+        when(jwtUtils.getJWTToken(eq("sebas@desweb.pe"), any())).thenReturn("Bearer fake-token");
 
         ResponseEntity<?> rawResponse = sut.login(new LoginRequestDTO("sebas", "pwd"));
         AuthResponseDTO response = (AuthResponseDTO) rawResponse.getBody();
 
         assertEquals(HttpStatus.OK, rawResponse.getStatusCode());
         assertNotNull(response);
-        assertEquals("sebas", response.getUser());
+        assertEquals("sebas@desweb.pe", response.getUser());
         assertEquals("Bearer fake-token", response.getToken());
+        verify(jwtUtils).getJWTToken("sebas@desweb.pe", List.of("ROLE_USER"));
     }
 
     private User user(Long id, String firstName, String email, String password) {
