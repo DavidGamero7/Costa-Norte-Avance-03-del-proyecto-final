@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Fase 7 - Integración transitoria de interfaz y API: completada.**
+**Fase 8 - Pruebas, documentación y preparación de entrega: completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Fase 8 - Pruebas, documentación y preparación de entrega. Iniciarla solo con la señal expresa del usuario.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 1 - Inventario funcional y visual.
 
 ## Fase 2 completada
 
@@ -72,3 +72,11 @@ Fase 8 - Pruebas, documentación y preparación de entrega. Iniciarla solo con l
 - El login ahora devuelve los roles reales junto al token, preservando el acceso administrador de la interfaz.
 - Se actualizó el título HTML a Costa Norte y se documentó el contrato estable en `backend/CONTRATO_API_V1.md`.
 - Se validó el contrato de login y roles: 3 pruebas aprobadas.
+
+## Fase 8 completada
+
+- Se ejecutó la suite existente completa: 9 pruebas aprobadas, sin errores ni omisiones.
+- Se confirmó Swagger operativo en `http://localhost:8081/v3/api-docs`.
+- Se creó `GUIA_ENTREGA_BACKEND.md` con arranque seguro, base de datos, migración y validación esencial.
+- El contrato de API, las migraciones y la guía de inicio quedan preparados para el nuevo frontend Angular.
+- No se realizaron más cambios de diseño sobre el paquete React/Vite heredado: será reemplazado durante las nueve fases de Angular.

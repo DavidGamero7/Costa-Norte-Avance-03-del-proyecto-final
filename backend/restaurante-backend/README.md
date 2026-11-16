@@ -24,6 +24,8 @@ También puedes crear `src/main/resources/application-local.properties`; este ar
 
 El contrato temporal que consumirá Angular está documentado en [`../CONTRATO_API_V1.md`](../CONTRATO_API_V1.md). La interfaz empaquetada actual se conserva solo como puente visual; siempre debe usar la API real.
 
+La guía de arranque, validación, migración aplicada y entrega está en [`../../GUIA_ENTREGA_BACKEND.md`](../../GUIA_ENTREGA_BACKEND.md).
+
 ## Módulos actuales
 
 Clientes, productos, categorías, pedidos, mesas, mozos, caja, movimientos, auditoría y usuarios. Las fases 1 a 7 ya estabilizaron seguridad, permisos, inventario, caja e integración temporal antes de Angular.
