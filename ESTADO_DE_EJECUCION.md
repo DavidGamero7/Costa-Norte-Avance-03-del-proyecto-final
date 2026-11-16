@@ -2,7 +2,7 @@
 
 ## Fase activa
 
-**Migración Angular - Fase 1: inventario funcional y visual completada.**
+**Migración Angular - Fase 2: proyecto y base técnica completada.**
 
 ## Completado
 
@@ -18,7 +18,7 @@
 
 ## Próxima fase
 
-Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 2 - creación del proyecto y base técnica.
+Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 3 - sistema de diseño y layout principal.
 
 ## Fase 2 completada
 
@@ -87,3 +87,11 @@ Correcciones de backend completadas. Próximo bloque: Migración Angular, Fase 2
 - Se definió la identidad Costa Norte: azul profundo, océano, menta, coral y arena; tipografía, espaciado e iconografía consistentes.
 - Se aprobó un login Angular nuevo sin cuentas rápidas, correos demo, tokens falsos ni marca RestoFlow POS.
 - Se documentó la matriz pantalla-API y los componentes reutilizables que se construirán a partir de la Fase 2.
+
+## Migración Angular - Fase 2 completada
+
+- Se creó `frontend/costa-norte-web` con Angular 22, SCSS, rutas standalone y dependencias locales.
+- Se configuraron rutas por dominio: autenticación, operación y administración.
+- Se añadieron `core`, `shared`, `features` y entornos para centralizar la URL del backend (`http://localhost:8081` en desarrollo).
+- Se dejó `HttpClient`, control de formato con Prettier y scripts de inicio, build, test y lint.
+- El build de producción finalizó correctamente; todavía no hay layout final ni conexión funcional de login, conforme al orden de las fases.

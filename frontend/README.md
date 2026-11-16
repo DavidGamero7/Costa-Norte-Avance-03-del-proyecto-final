@@ -4,4 +4,4 @@ Aquí se creará el nuevo frontend Angular. La interfaz React/Vite compilada de 
 
 No iniciar la implementación Angular hasta que las Fases 1 a 4 del backend dejen estable el contrato de seguridad, usuarios, JWT y permisos.
 
-La Fase Angular 1 está completada en [`FASE_ANGULAR_01_INVENTARIO.md`](FASE_ANGULAR_01_INVENTARIO.md). El siguiente paso será crear el proyecto Angular separado.
+Las Fases Angular 1 y 2 están completadas. El proyecto vive en [`costa-norte-web`](costa-norte-web) y la siguiente etapa construirá el sistema visual y el layout principal.
