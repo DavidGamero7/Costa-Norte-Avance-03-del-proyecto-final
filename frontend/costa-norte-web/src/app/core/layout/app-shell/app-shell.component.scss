@@ -1,4 +1,5 @@
 .shell {
+  align-items: start;
   background: var(--cn-page);
   display: grid;
   grid-template-columns: 17rem minmax(0, 1fr);
@@ -9,7 +10,11 @@
   color: white;
   display: flex;
   flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
   padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
 }
 .brand {
   align-items: center;

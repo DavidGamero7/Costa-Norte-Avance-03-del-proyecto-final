@@ -131,5 +131,26 @@ public class DataInitializer implements CommandLineRunner {
             productos.add(new Producto(null, "Suspiro a la Limeña", "Dulce de leche tradicional con merengue al oporto", new BigDecimal("18.00"), cat3, 25, true, "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500"));
             productoRepository.saveAll(productos);
         }
+
+        // Especialidades de cevichería: se agregan una sola vez también sobre
+        // bases ya existentes, para que la carta de Costa Norte esté completa.
+        if (categoriaRepository.count() > 0) {
+            Categoria categoriaMarina = categoriaRepository.findAll().get(0);
+            registrarProductoSiNoExiste(new Producto(null, "Jalea Mixta del Puerto",
+                    "Mariscos y pescado crocantes, yuca frita y salsa criolla.",
+                    new BigDecimal("46.50"), categoriaMarina, 24, true, "/images/menu/jalea-mixta.png"));
+            registrarProductoSiNoExiste(new Producto(null, "Arroz con Mariscos",
+                    "Arroz cremoso al ají amarillo con langostinos, calamar y choros.",
+                    new BigDecimal("44.00"), categoriaMarina, 28, true, "/images/menu/arroz-mariscos.png"));
+            registrarProductoSiNoExiste(new Producto(null, "Causa de Langostinos",
+                    "Papa amarilla, palta y langostinos frescos con toque de limón.",
+                    new BigDecimal("32.50"), categoriaMarina, 20, true, "/images/menu/causa-langostinos.png"));
+        }
+    }
+
+    private void registrarProductoSiNoExiste(Producto producto) {
+        if (!productoRepository.existsByNombreIgnoreCase(producto.getNombre())) {
+            productoRepository.save(producto);
+        }
     }
 }

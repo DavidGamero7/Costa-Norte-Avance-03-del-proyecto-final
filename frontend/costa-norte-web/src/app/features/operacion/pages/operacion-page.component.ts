@@ -94,12 +94,15 @@ export class OperacionPageComponent implements OnInit {
     else this.cart.update((items) => [...items, { producto, cantidad: 1 }]);
   }
   productImage(producto: Producto) {
-    if (producto.imagenUrl?.trim()) return producto.imagenUrl;
     const nombre = producto.nombre.toLowerCase();
     if (nombre.includes('lomo')) return '/images/menu/lomo-saltado.png';
     if (nombre.includes('ceviche')) return '/images/menu/ceviche-mixto.png';
     if (nombre.includes('pisco')) return '/images/menu/pisco-sour.png';
     if (nombre.includes('suspiro')) return '/images/menu/suspiro-limeno.png';
+    if (nombre.includes('jalea')) return '/images/menu/jalea-mixta.png';
+    if (nombre.includes('arroz') && nombre.includes('marisco')) return '/images/menu/arroz-mariscos.png';
+    if (nombre.includes('causa')) return '/images/menu/causa-langostinos.png';
+    if (producto.imagenUrl?.trim()) return producto.imagenUrl;
     return '/images/menu/ceviche-mixto.png';
   }
   changeQuantity(productId: number, delta: number) {

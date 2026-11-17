@@ -4,11 +4,11 @@
   gap: 1.25rem;
 }
 .panel {
-  background: #fff;
+  background: linear-gradient(145deg, #fff, #fbfdfd);
   border: 1px solid #d9e3ec;
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 1.4rem;
-  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.05);
+  box-shadow: 0 12px 30px rgba(16, 42, 67, 0.07);
 }
 .panel h2 {
   margin: 0 0 1rem;
@@ -61,9 +61,19 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem;
+  padding: 0.9rem;
   border: 1px solid #e5edf3;
-  border-radius: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+.list-item:hover,
+.product:hover,
+.audit:hover {
+  box-shadow: 0 9px 18px rgba(16, 42, 67, 0.07);
+  transform: translateY(-1px);
 }
 p {
   margin: 0.22rem 0 0;

@@ -21,8 +21,11 @@
                 <img [src]="productImage(product)" [alt]="product.nombre" />
                 <span>{{ product.categoria?.nombre || 'Especialidad Costa Norte' }}</span>
               </div>
-              <div>
-                <h3>{{ product.nombre }}</h3>
+              <div class="product-content">
+                <div class="product-title">
+                  <h3>{{ product.nombre }}</h3>
+                  <span>Casa</span>
+                </div>
                 <p>{{ product.descripcion || 'Preparación de la casa' }}</p>
                 <small>Stock: {{ product.stock }}</small>
               </div>
