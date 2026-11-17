@@ -157,3 +157,9 @@ Las ocho fases de corrección de backend y las nueve fases de migración Angular
 - Spring Boot reconoce las rutas internas de Angular al recargarlas y mantiene a la API como autoridad real de autenticación y permisos.
 - Se documentó el arranque, desarrollo y entrega en `GUIA_DESPLIEGUE_COSTA_NORTE.md`.
 - La compilación de Angular fue aprobada y el JAR de Spring Boot contiene `index.html` y el controlador SPA.
+
+## Ajuste posterior de interfaz y conexión
+
+- El entorno Angular de desarrollo quedó alineado con Spring Boot en `http://localhost:8080`, eliminando la discrepancia que provocaba errores de carga al usar el puerto 4200.
+- Se añadieron imágenes de carta propias para lomo saltado, ceviche mixto, pisco sour y suspiro limeño; se integran en la compilación final.
+- La marca lateral usa ahora un pez, se simplificaron los elementos visuales y los mensajes de conexión muestran una causa más clara.

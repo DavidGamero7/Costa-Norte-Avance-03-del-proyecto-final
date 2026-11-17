@@ -1,6 +1,18 @@
 <div class="shell">
   <aside class="sidebar">
-    <a class="brand" routerLink="/inicio"><span>✦</span><strong>Costa Norte</strong></a>
+    <a class="brand" routerLink="/operacion/carta-pedido" aria-label="Costa Norte, ir a carta">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path
+            d="M10 32c9-12 22-18 37-13l8-8v15c4 3 4 9 0 12v15l-8-8C32 50 19 44 10 32Z"
+            fill="currentColor"
+          />
+          <circle cx="39" cy="28" r="3" fill="#15314A" />
+          <path d="M27 37c4 3 9 3 13 0" stroke="#15314A" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </span>
+      <strong>Costa Norte</strong>
+    </a>
     <p class="section-label">Operación</p>
     <nav>
       <a routerLink="/operacion/carta-pedido" routerLinkActive="active">Carta y comanda</a>
@@ -29,7 +41,7 @@
   </aside>
   <section class="content">
     <header class="topbar">
-      <span>Gestión gastronómica</span><span class="topbar-dot">Entorno de desarrollo</span>
+      <span>Gestión gastronómica</span><span class="topbar-dot">Sistema conectado</span>
     </header>
     <main><router-outlet /></main>
   </section>

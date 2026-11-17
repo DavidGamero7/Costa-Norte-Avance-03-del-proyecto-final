@@ -5,7 +5,7 @@
   min-height: 100vh;
 }
 .sidebar {
-  background: var(--cn-navy);
+  background: linear-gradient(180deg, #102a43 0%, #0b2236 100%);
   color: white;
   display: flex;
   flex-direction: column;
@@ -16,20 +16,25 @@
   color: white;
   display: flex;
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.28rem;
+  font-size: 1.38rem;
   gap: 0.7rem;
   margin: 0.2rem 0.45rem 2.2rem;
   text-decoration: none;
 }
-.brand span {
+.brand-mark {
   align-items: center;
-  background: var(--cn-coral);
-  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #2fa68a, #167d9a);
+  border-radius: 0.85rem;
+  box-shadow: 0 8px 18px rgba(47, 166, 138, 0.24);
+  color: #f7f1e8;
   display: inline-flex;
-  font-family: sans-serif;
-  height: 2.2rem;
+  height: 2.45rem;
   justify-content: center;
-  width: 2.2rem;
+  width: 2.45rem;
+}
+.brand-mark svg {
+  height: 1.55rem;
+  width: 1.55rem;
 }
 .section-label {
   color: #a6c8d5;
@@ -53,7 +58,8 @@ nav a {
 }
 nav a:hover,
 nav a.active {
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 3px 0 0 var(--cn-mint);
   color: white;
 }
 .sidebar-footer {
@@ -94,7 +100,7 @@ nav a.active {
 }
 .topbar {
   align-items: center;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.92);
   border-bottom: 1px solid var(--cn-border);
   color: var(--cn-muted);
   display: flex;
@@ -103,8 +109,18 @@ nav a.active {
   padding: 1rem 2rem;
 }
 .topbar-dot {
-  color: var(--cn-ocean);
+  align-items: center;
+  color: var(--cn-mint);
+  display: inline-flex;
+  gap: 0.45rem;
   font-weight: 800;
+}
+.topbar-dot::before {
+  background: var(--cn-mint);
+  border-radius: 50%;
+  content: '';
+  height: 0.45rem;
+  width: 0.45rem;
 }
 .sidebar-footer button {
   background: transparent;

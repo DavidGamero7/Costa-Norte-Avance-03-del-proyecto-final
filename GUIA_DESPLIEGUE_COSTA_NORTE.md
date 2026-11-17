@@ -45,7 +45,7 @@ cd .\frontend\costa-norte-web
 npm start
 ```
 
-El frontend de desarrollo usa `http://localhost:8081` para la API, por lo que el backend debe estar iniciado en ese puerto durante ese modo.
+El frontend de desarrollo usa `http://localhost:8080` para la API, por lo que el backend debe estar iniciado en ese puerto durante ese modo.
 
 ## Verificación final mínima
 

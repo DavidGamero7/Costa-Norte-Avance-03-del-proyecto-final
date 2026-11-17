@@ -17,7 +17,10 @@
               class="product-card"
               [class.sold-out]="!product.disponible || product.stock === 0"
             >
-              <div class="product-image">{{ product.nombre.slice(0, 1) }}</div>
+              <div class="product-image">
+                <img [src]="productImage(product)" [alt]="product.nombre" />
+                <span>{{ product.categoria?.nombre || 'Especialidad Costa Norte' }}</span>
+              </div>
               <div>
                 <h3>{{ product.nombre }}</h3>
                 <p>{{ product.descripcion || 'Preparación de la casa' }}</p>

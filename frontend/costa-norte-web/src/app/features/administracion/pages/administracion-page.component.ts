@@ -89,7 +89,7 @@ export class AdministracionPageComponent implements OnInit {
     if (this.screen === 'personal') {
       this.api.mozos().subscribe({
         next: (data) => this.finish(() => this.mozos.set(data)),
-        error: () => this.fail(),
+        error: (e: unknown) => this.fail(e),
       });
       return;
     }
@@ -100,7 +100,7 @@ export class AdministracionPageComponent implements OnInit {
             this.productos.set(data.productos);
             this.categorias.set(data.categorias);
           }),
-        error: () => this.fail(),
+        error: (e: unknown) => this.fail(e),
       });
       return;
     }
@@ -121,7 +121,7 @@ export class AdministracionPageComponent implements OnInit {
               .subscribe({ next: (arqueo) => this.arqueo.set(arqueo) });
           else this.arqueo.set(null);
         },
-        error: () => this.fail(),
+        error: (e: unknown) => this.fail(e),
       });
       return;
     }
@@ -131,7 +131,7 @@ export class AdministracionPageComponent implements OnInit {
           this.usuarios.set(data.usuarios);
           this.actividad.set(data.actividad);
         }),
-      error: () => this.fail(),
+      error: (e: unknown) => this.fail(e),
     });
   }
 
@@ -218,8 +218,8 @@ export class AdministracionPageComponent implements OnInit {
     update();
     this.loading.set(false);
   }
-  private fail() {
-    this.error.set('No se pudieron cargar los datos. Verifica el servidor.');
+  private fail(error: unknown) {
+    this.error.set(apiMessage(error, 'No se pudieron cargar los datos.'));
     this.loading.set(false);
   }
 }
