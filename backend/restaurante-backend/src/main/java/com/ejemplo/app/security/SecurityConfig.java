@@ -41,6 +41,7 @@ public class SecurityConfig {
                                 "/administracion/**",
                                 "/acceso-restringido",
                                 "/assets/**",
+                                "/images/**",
                                 "/*.js",
                                 "/*.css",
                                 "/*.ico",
