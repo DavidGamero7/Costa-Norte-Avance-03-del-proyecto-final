@@ -21,6 +21,15 @@ public class MozoController {
 
     private final MozoService mozoService;
 
+    public record MozoActivo(Long id, String nombre) {}
+
+    @GetMapping("/activos")
+    public List<MozoActivo> activosParaComanda() {
+        return mozoService.listarActivos().stream()
+                .map(m -> new MozoActivo(m.getId(), (m.getNombre().strip() + " " + m.getApellido()).strip()))
+                .toList();
+    }
+
     @GetMapping
     @Operation(summary = "Listar mozos (por defecto solo activos)")
     public ResponseEntity<List<Mozo>> listar(@RequestParam(required = false, defaultValue = "false") boolean todos) {

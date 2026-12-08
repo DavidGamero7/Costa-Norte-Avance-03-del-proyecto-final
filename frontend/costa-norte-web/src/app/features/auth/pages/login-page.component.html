@@ -1,23 +1,12 @@
 <main class="login-page">
   <section class="story-panel">
-    <a class="brand" href="/login"><span>✦</span> Costa Norte</a>
-    <div class="story-copy">
-      <p class="eyebrow">Gestión con sabor a costa</p>
-      <h1>El ritmo de tu restaurante, en un solo lugar.</h1>
-      <p class="description">
-        Comandas, salón, cocina y caja conectados para que cada turno fluya con claridad.
-      </p>
-    </div>
-    <div class="coast-card">
-      <span>MAR · COCINA · SERVICIO</span
-      ><strong>Una operación más simple, una experiencia mejor.</strong>
-    </div>
+    <a class="brand" href="/login"><span aria-hidden="true"><svg viewBox="0 0 64 64" width="30" height="30"><path d="M9 32Q26 10 46 20l10-9v42l-10-9Q25 54 9 32" fill="currentColor"/><circle cx="25" cy="29" r="3" fill="#1b513d"/></svg></span> Costa Norte</a>
+    <div class="story-copy"><h1>Restaurante<br/>Costa Norte</h1></div>
   </section>
 
   <section class="access-panel">
     <div class="access-card">
-      <p class="eyebrow">Bienvenido</p>
-      <h2>Ingresa a Costa Norte</h2>
+      <h2>Iniciar sesión</h2>
       <p class="helper">Usa las credenciales entregadas por la administración.</p>
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <label
@@ -48,9 +37,6 @@
           <span aria-hidden="true">→</span></app-ui-button
         >
       </form>
-      <p class="notice">
-        Tu sesión utiliza acceso seguro con permisos asignados por administración.
-      </p>
     </div>
   </section>
 </main>

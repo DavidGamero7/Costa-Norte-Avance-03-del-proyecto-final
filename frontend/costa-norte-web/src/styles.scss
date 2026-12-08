@@ -1,24 +1,23 @@
+@use 'styles/directorio';
+
 :root {
-  --cn-navy: #102a43;
-  --cn-ocean: #167d9a;
-  --cn-mint: #2fa68a;
-  --cn-coral: #e76f51;
-  --cn-sand: #f7f1e8;
-  --cn-ink: #1f2937;
-  --cn-surface: #ffffff;
-  --cn-border: #d8e1e8;
-  --cn-page: #f6f8f9;
-  --cn-muted: #62778a;
-  font-family: Manrope, 'Segoe UI', sans-serif;
-  color: var(--cn-ink);
-  background: var(--cn-sand);
+  --cn-navy: #193c34; --cn-ocean: #236954; --cn-mint: #83b99c; --cn-coral: #b56542;
+  --cn-sand: #f1efe5; --cn-ink: #22362f; --cn-surface: #fff; --cn-border: #d9e2db;
+  --cn-page: #f6f7f3; --cn-muted: #546860;
+  color:var(--cn-ink); background:var(--cn-page); font: 16px/1.5 "Segoe UI", Arial, sans-serif;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-}
+* {box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px}
+button,input,select,textarea{font:inherit}
+button:not(:disabled){cursor:pointer}
+:focus-visible{outline:3px solid #4b967a;outline-offset:3px}
+::selection{background:#c6e3ce;color:#15392b}
+@keyframes cn-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+router-outlet + *{display:block;animation:cn-enter .2s ease-out}
+.segmented{display:flex;flex-wrap:wrap;gap:.25rem;background:#e9ede7;border-radius:.8rem;padding:.25rem;width:fit-content}
+.segmented button,.text-button{background:transparent;border:0;border-radius:.6rem;padding:.48rem .85rem;color:var(--cn-muted);font-size:.84rem;font-weight:600}
+.segmented button[aria-pressed=true]{background:white;color:var(--cn-navy);box-shadow:0 1px 4px #14332620}
+.segmented button:hover,.text-button:hover{color:var(--cn-ocean);background:#f7faf6}
+.text-button{border:1px solid var(--cn-border);color:var(--cn-ocean)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}

@@ -1,5 +1,5 @@
-<div class="shell">
-  <aside class="sidebar">
+<div class="shell" (keydown.escape)="menuAbierto.set(false)" [class.menu-open]="menuAbierto()">
+  <aside class="sidebar" id="menu-principal">
     <a class="brand" routerLink="/operacion/carta-pedido" aria-label="Costa Norte, ir a carta">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none">
@@ -15,33 +15,37 @@
     </a>
     <p class="section-label">Operación</p>
     <nav>
-      <a routerLink="/operacion/carta-pedido" routerLinkActive="active">Carta y comanda</a>
-      <a routerLink="/operacion/mesas" routerLinkActive="active">Salón y mesas</a>
-      <a routerLink="/operacion/pedidos" routerLinkActive="active">Pedidos y cocina</a>
-      <a routerLink="/operacion/clientes" routerLinkActive="active">Clientes</a>
+      <a routerLink="/operacion/carta-pedido" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#carta"/></svg>Carta y comanda</a>
+      <a routerLink="/operacion/mesas" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#mesas"/></svg>Salón y mesas</a>
+      <a routerLink="/operacion/pedidos" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#cocina"/></svg>Pedidos y cocina</a>
+      <a routerLink="/operacion/clientes" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#clientes"/></svg>Clientes</a>
     </nav>
-    @if (auth.hasAnyRole(['ROLE_ADMIN'])) {
+    @if (auth.hasAnyRole(['ROLE_ADMIN', 'ROLE_CAJA'])) {
       <p class="section-label">Administración</p>
       <nav>
-        <a routerLink="/administracion/personal" routerLinkActive="active">Personal</a>
-        <a routerLink="/administracion/productos" routerLinkActive="active">Productos y carta</a>
-        <a routerLink="/administracion/caja" routerLinkActive="active">Caja y movimientos</a>
-        <a routerLink="/administracion/usuarios" routerLinkActive="active">Usuarios y actividad</a>
+        @if (auth.hasAnyRole(['ROLE_ADMIN'])) {
+        <a routerLink="/administracion/personal" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#personal"/></svg>Personal</a>
+        <a routerLink="/administracion/productos" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#productos"/></svg>Productos y carta</a>
+        <a routerLink="/administracion/usuarios" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#usuarios"/></svg>Usuarios y actividad</a>
+        }
+        <a routerLink="/administracion/caja" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuAbierto.set(false)"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/images/interfaz.svg#caja"/></svg>Caja y movimientos</a>
       </nav>
     }
     <div class="sidebar-footer">
       <span class="avatar">{{ auth.session()?.email?.slice(0, 2)?.toUpperCase() }}</span>
       <div>
         <strong>{{ auth.session()?.email }}</strong><small>{{
-          auth.hasAnyRole(['ROLE_ADMIN']) ? 'Administrador' : 'Operación'
+          auth.hasAnyRole(['ROLE_ADMIN']) ? 'Administrador' : auth.hasAnyRole(['ROLE_CAJA']) ? 'Caja' : auth.hasAnyRole(['ROLE_MOZO']) ? 'Mozo' : 'Operación'
         }}</small>
       </div>
       <button type="button" (click)="logout()">Salir</button>
     </div>
   </aside>
+  @if (menuAbierto()) { <button type="button" aria-label="Cerrar menú" class="scrim" (click)="menuAbierto.set(false)"></button> }
   <section class="content">
     <header class="topbar">
-      <span>Gestión gastronómica</span><span class="topbar-dot">Sistema conectado</span>
+      <button type="button" class="menu-toggle" aria-controls="menu-principal" [attr.aria-expanded]="menuAbierto()" (click)="menuAbierto.set(!menuAbierto())">{{ menuAbierto() ? 'Cerrar menú' : '☰  Menú' }}</button>
+      <span class="topbar-label">Gestión del restaurante</span><time>{{ fecha }}</time>
     </header>
     <main><router-outlet /></main>
   </section>

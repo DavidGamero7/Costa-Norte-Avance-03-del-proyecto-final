@@ -22,9 +22,12 @@ export class LoginPageComponent {
     private readonly router: Router,
     private readonly route: ActivatedRoute,
   ) {
+    if (this.route.snapshot.queryParamMap.get('expired') === 'true') {
+      this.errorMessage.set('Tu sesión terminó. Ingresa de nuevo para continuar.');
+    }
     this.form = this.formBuilder.nonNullable.group({
       user: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', Validators.required],
     });
   }
 

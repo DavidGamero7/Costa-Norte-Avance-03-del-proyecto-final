@@ -19,6 +19,8 @@ export interface Mozo {
   id: number;
   nombre: string;
   apellido: string;
+  codigo?: string;
+  telefono?: string;
   activo: boolean;
 }
 export interface Cliente {
@@ -55,5 +57,5 @@ export interface PedidoRequest {
   mesa: { id: number } | null;
   mozo: { id: number };
   cliente: string | null;
-  detalles: Array<{ producto: { id: number }; cantidad: number }>;
+  detalles: Array<{ producto: { id: number }; cantidad: number; notas?: string }>;
 }

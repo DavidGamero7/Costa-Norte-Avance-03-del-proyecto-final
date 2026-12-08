@@ -1,20 +1,20 @@
 <app-page-header
   [title]="
     screen === 'personal'
-      ? 'Equipo de atención'
+      ? 'Personal'
       : screen === 'productos'
-        ? 'Carta y categorías'
+        ? 'Productos y carta'
         : screen === 'caja'
           ? 'Caja y movimientos'
           : 'Usuarios y actividad'
   "
   [description]="
     screen === 'personal'
-      ? 'Registra al equipo disponible para atender las comandas.'
+      ? 'Consulta el equipo de salón y los accesos del restaurante.'
       : screen === 'productos'
         ? 'Administra los productos disponibles para Costa Norte.'
         : screen === 'caja'
-          ? 'Controla aperturas, movimientos y arqueo de caja.'
+          ? 'Consulta los cobros del turno, registra efectivo y revisa el cierre.'
           : 'Consulta los accesos y el registro de acciones del sistema.'
   "
 />
@@ -26,39 +26,61 @@
   <p class="notice">Cargando información…</p>
 }
 
-@if (!loading() && screen === 'personal') {
-  <section class="admin-grid">
-    <form class="panel form-panel" [formGroup]="mozoForm" (ngSubmit)="createMozo()">
-      <h2>Nuevo integrante</h2>
-      <label>Nombre<input formControlName="nombre" /></label>
-      <label>Apellido<input formControlName="apellido" /></label>
-      <label>Código interno<input formControlName="codigo" /></label>
-      <label>Teléfono<input formControlName="telefono" /></label>
-      <app-ui-button type="submit" [disabled]="saving()">Guardar integrante</app-ui-button>
-    </form>
-    <section class="panel">
-      <h2>Personal registrado</h2>
-      <div class="item-list">
-        @for (mozo of mozos(); track mozo.id) {
-          <article class="list-item">
-            <strong>{{ mozo.nombre }} {{ mozo.apellido }}</strong
-            ><app-status-badge
-              [label]="mozo.activo ? 'Disponible' : 'Inactivo'"
-              [tone]="mozo.activo ? 'success' : 'neutral'"
-            />
+@if (!loading() && !cargaFallida() && screen === 'personal') {
+  <section class="cn-workspace">
+    <nav class="segmented" aria-label="Vistas de personal">
+      <button [attr.aria-pressed]="panelPersonal() === 'salon'" (click)="panelPersonal.set('salon')">Equipo de salón</button>
+      <button [attr.aria-pressed]="panelPersonal() === 'accesos'" (click)="panelPersonal.set('accesos')">Accesos por rol</button>
+    </nav>
+    @if (panelPersonal() === 'salon') {
+      <details class="cn-entry"><summary>Registrar integrante de salón</summary>
+        <form class="form-panel cn-entry-form" [formGroup]="mozoForm" (ngSubmit)="createMozo()">
+          <label>Nombre<input formControlName="nombre" required/></label>
+          <label>Apellido<input formControlName="apellido" required/></label>
+          <label>Código interno<input formControlName="codigo" required/></label>
+          <label>Teléfono (opcional)<input type="tel" formControlName="telefono"/></label>
+          <app-ui-button type="submit" [disabled]="saving() || mozoForm.invalid">Guardar integrante</app-ui-button>
+        </form>
+      </details>
+      <section class="cn-directory">
+        <header><h2>Equipo de salón <small>{{ equipoVisible().length }} de {{ mozos().length }}</small></h2>
+          <div class="filtros-personal"><input #busca type="search" aria-label="Buscar integrante" placeholder="Nombre, código o teléfono" [value]="busquedaPersonal()" (input)="busquedaPersonal.set(busca.value)"/>
+            <select #estado aria-label="Filtrar por disponibilidad" [value]="estadoPersonal()" (change)="estadoPersonal.set(estado.value)">
+              <option value="">Todos los estados</option><option value="activo">Disponibles</option><option value="inactivo">Inactivos</option>
+            </select></div>
+        </header>
+        @for (m of equipoVisible(); track m.id) {
+          <article class="cn-record"><span class="cn-avatar" aria-hidden="true">{{ iniciales(m.nombre + ' ' + m.apellido) }}</span>
+            <div class="cn-person"><h3>{{ m.nombre }} {{ m.apellido }}</h3><span>{{ m.codigo }} @if (m.telefono) { · {{ m.telefono }} }</span></div>
+            <div class="cn-tags"><app-status-badge [label]="m.activo ? 'Disponible' : 'Inactivo'" [tone]="m.activo ? 'success' : 'neutral'"/></div>
           </article>
-        } @empty {
-          <p>No hay personal registrado.</p>
-        }
-      </div>
-    </section>
+        } @empty { <p>No hay integrantes con estos filtros.</p> }
+      </section>
+    } @else {
+      <section class="cn-directory">
+        <header><h2>Cuentas con acceso operativo</h2></header>
+        <nav class="roles-personal" aria-label="Filtrar por rol">
+          @for (r of rolesOperativos; track r.clave) {
+            <button [attr.aria-pressed]="rolPersonal() === r.clave" (click)="rolPersonal.set(r.clave)">
+              <strong>{{ r.nombre }}</strong><small>{{ r.detalle }}</small>
+            </button>
+          }
+        </nav>
+        @for (u of cuentasDelRol(); track u.id) {
+          <article class="cn-record"><span class="cn-avatar" aria-hidden="true">{{ iniciales(u.firstName + ' ' + u.lastName) }}</span>
+            <div class="cn-person"><h3>{{ u.firstName }} {{ u.lastName }}</h3><span>{{ u.email }}</span></div>
+            <div class="cn-tags"><span>{{ perfiles[rolPersonal()] }}</span></div>
+          </article>
+        } @empty { <p>No hay cuentas asignadas a este rol.</p> }
+      </section>
+    }
   </section>
 }
 
-@if (!loading() && screen === 'productos') {
-  <section class="admin-grid">
-    <form class="panel form-panel" [formGroup]="productoForm" (ngSubmit)="createProducto()">
-      <h2>Nuevo producto</h2>
+@if (!loading() && !cargaFallida() && screen === 'productos') {
+  <section class="cn-workspace">
+    <details class="cn-entry"><summary>Nuevo producto</summary>
+    <form class="form-panel cn-entry-form" [formGroup]="productoForm" (ngSubmit)="createProducto()">
       <label>Nombre<input formControlName="nombre" /></label>
       <label>Descripción<textarea formControlName="descripcion"></textarea></label>
       <div class="two-fields">
@@ -75,132 +97,126 @@
       >
       <label>URL de imagen (opcional)<input formControlName="imagenUrl" /></label>
       <app-ui-button type="submit" [disabled]="saving()">Agregar a la carta</app-ui-button>
-    </form>
-    <section class="panel">
-      <h2>Productos de la carta</h2>
-      <div class="item-list">
-        @for (producto of productos(); track producto.id) {
-          <article class="product">
-            <div>
-              <strong>{{ producto.nombre }}</strong>
-              <p>
-                {{ producto.categoria?.nombre || 'Sin categoría' }} · Stock: {{ producto.stock }}
-              </p>
-            </div>
-            <div class="price">
-              {{ producto.precio | currency: 'PEN' : 'symbol-narrow' : '1.2-2' }}
-            </div>
-          </article>
-        }
-      </div>
-    </section>
+    </form></details>
+    @if (avisoProducto()) { <p role="status" class="notice">{{ avisoProducto() }}</p> }
+    <app-catalogo [productos]="productos()" (editar)="avisoProducto.set(''); productoEnEdicion.set($event)"/>
+    @if (productoEnEdicion(); as p) {
+      <app-editor-producto [producto]="p" (cerrar)="productoEnEdicion.set(null)" (guardado)="actualizarFicha($event)"/>
+    }
   </section>
 }
 
-@if (!loading() && screen === 'caja') {
-  <section class="cash-layout">
-    @if (!cajaActual()) {
-      <form class="panel form-panel" [formGroup]="abrirCajaForm" (ngSubmit)="abrirCaja()">
-        <h2>Abrir caja</h2>
-        <label>Monto inicial (S/)<input type="number" formControlName="montoInicial" /></label
-        ><label>Observaciones<textarea formControlName="observaciones"></textarea></label
-        ><app-ui-button type="submit" [disabled]="saving()">Abrir jornada</app-ui-button>
-      </form>
-    } @else {
-      <section class="cash-summary">
-        <article>
-          <span>Caja abierta</span
-          ><strong>{{
-            cajaActual()?.montoInicial | currency: 'PEN' : 'symbol-narrow' : '1.2-2'
-          }}</strong>
-        </article>
-        <article>
-          <span>Monto esperado</span
-          ><strong>{{
-            arqueo()?.montoEsperado | currency: 'PEN' : 'symbol-narrow' : '1.2-2'
-          }}</strong>
-        </article>
-        <article>
-          <span>Ventas</span
-          ><strong>{{
-            cajaActual()?.totalVentas | currency: 'PEN' : 'symbol-narrow' : '1.2-2'
-          }}</strong>
-        </article>
+@if (cargaFallida()) { <button class="text-button" (click)="refresh()">Reintentar consulta</button> }
+@if (!loading() && screen === 'caja' && cajaCargada()) {
+  <div class="cash-layout">
+    <div class="section-controls">
+      <nav class="segmented" aria-label="Secciones de caja">
+        @for (seccion of tabs; track seccion) {
+          <button type="button" [attr.aria-pressed]="tab() === seccion" (click)="seleccionarTab(seccion)">{{ seccion }}</button>
+        }
+      </nav>
+      <span class="shift-tag" [class.closed]="!cajaActual()">{{ cajaActual() ? 'Turno ' + cajaActual()!.id + ' · Abierto' : 'Caja cerrada' }}</span>
+    </div>
+    @if (tab() === 'Turno actual') {
+      @if (cajaActual(); as caja) {
+        <section class="cash-summary" aria-label="Resumen del turno">
+          <article class="featured"><span>Ventas cobradas</span><strong>{{ caja.totalVentas | currency:'PEN':'S/ ' }}</strong><small>Todos los medios de pago</small></article>
+          <article><span>Efectivo esperado</span><strong>{{ arqueo()?.montoEsperado | currency:'PEN':'S/ ' }}</strong><small>Importe que debe haber en caja</small></article>
+          <article><span>Fondo de apertura</span><strong>{{ caja.montoInicial | currency:'PEN':'S/ ' }}</strong><small>Apertura · {{ caja.fechaApertura | date:'dd/MM HH:mm' }}</small></article>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h2>Movimientos del turno abierto</h2><button class="text-button" (click)="refresh()">Actualizar</button></div>
+          <app-libro-caja [filas]="movimientos()" vacio="Aún no se han registrado ventas ni movimientos en este turno."/>
+        </section>
+      } @else {
+        <section class="panel"><h2>La caja está cerrada</h2><p>Abre un turno con el efectivo disponible para comenzar a cobrar.</p>
+          <app-ui-button (click)="seleccionarTab('Operaciones')">Ir a apertura</app-ui-button></section>
+      }
+    }
+    @if (tab() === 'Operaciones') {
+      @if (!cajaActual()) {
+        <form class="panel form-panel cash-form" [formGroup]="abrirCajaForm" (ngSubmit)="abrirCaja()">
+          <h2>Abrir turno</h2><label>Fondo de apertura (S/)<input type="number" min="0" step="0.01" formControlName="montoInicial"/></label>
+          <label>Observaciones (opcional)<textarea formControlName="observaciones"></textarea></label>
+          <app-ui-button type="submit" [disabled]="saving() || abrirCajaForm.invalid">Abrir jornada</app-ui-button>
+        </form>
+      } @else {
+        <section class="admin-grid">
+          <form class="panel form-panel" [formGroup]="movimientoForm" (ngSubmit)="createMovimiento()">
+            <h2>Registrar efectivo</h2><p>Los pedidos cobrados ya figuran en el turno. Usa este formulario para otros ingresos o salidas.</p>
+            <label>Operación<select formControlName="tipoMovimiento"><option value="INGRESO">Ingreso de efectivo</option><option value="EGRESO">Salida de efectivo</option></select></label>
+            <label>Importe (S/)<input type="number" min="0.01" step="0.01" formControlName="monto"/></label>
+            <label>Motivo<input maxlength="250" formControlName="motivo"/></label>
+            <app-ui-button type="submit" [disabled]="saving() || movimientoForm.invalid">Guardar movimiento</app-ui-button>
+          </form>
+          <form class="panel form-panel" [formGroup]="cerrarCajaForm" (ngSubmit)="cerrarCaja()">
+            <h2>Cerrar turno</h2><p>Efectivo esperado · <strong>{{ arqueo()?.montoEsperado | currency:'PEN':'S/ ' }}</strong></p>
+            <label>Efectivo contado (S/)<input type="number" min="0" step="0.01" formControlName="montoFinal"/></label>
+            @let diferencia = diferenciaContada();
+            @if (diferencia !== null) { <p class="balance" aria-live="polite">{{ diferencia === 0 ? 'Caja cuadrada' : diferencia > 0 ? 'Sobrante' : 'Faltante' }} · {{ (diferencia < 0 ? -diferencia : diferencia) | currency:'PEN':'S/ ' }}</p> }
+            <label>Observaciones (opcional)<textarea formControlName="observaciones"></textarea></label>
+            <app-ui-button type="submit" variant="secondary" [disabled]="saving() || diferencia === null">Cerrar jornada</app-ui-button>
+          </form>
+        </section>
+      }
+    }
+    @if (tab() === 'Reportes') {
+      <section class="panel">
+        <h2>Movimientos por día</h2>
+        <div class="report-actions"><label>Fecha de operación<input #dia type="date" [value]="fecha()" (change)="consultarDia(dia.value)"/></label>
+          <app-ui-button (click)="descargarPdf()" [disabled]="exportando() || reporteEstado() !== 'listo' || !diario().length">{{ exportando() ? 'Generando…' : 'Exportar PDF' }}</app-ui-button>
+        </div>
+        @if (!fecha()) { <p>Elige la fecha que quieres consultar.</p> }
+        @else if (reporteEstado() === 'cargando') { <p role="status">Consultando movimientos…</p> }
+        @else if (reporteEstado() === 'error') { <p role="alert">No se pudo cargar el día. <button class="text-button" (click)="consultarDia(fecha())">Reintentar</button></p> }
+        @else { <app-libro-caja [filas]="diario()" vacio="No hay operaciones registradas en esta fecha."/> }
       </section>
-      <section class="admin-grid">
-        <form class="panel form-panel" [formGroup]="movimientoForm" (ngSubmit)="createMovimiento()">
-          <h2>Movimiento de efectivo</h2>
-          <label
-            >Tipo<select formControlName="tipoMovimiento">
-              <option value="INGRESO">Ingreso</option>
-              <option value="EGRESO">Egreso</option>
-            </select></label
-          ><label>Monto (S/)<input type="number" formControlName="monto" /></label
-          ><label>Motivo<input formControlName="motivo" /></label
-          ><app-ui-button type="submit" [disabled]="saving()">Registrar movimiento</app-ui-button>
-        </form>
-        <form class="panel form-panel" [formGroup]="cerrarCajaForm" (ngSubmit)="cerrarCaja()">
-          <h2>Cerrar caja</h2>
-          <label>Monto contado (S/)<input type="number" formControlName="montoFinal" /></label
-          ><label>Observaciones<textarea formControlName="observaciones"></textarea></label
-          ><app-ui-button type="submit" [disabled]="saving()">Cerrar jornada</app-ui-button>
-        </form>
+      <details class="panel"><summary>Consultar un turno cerrado</summary>
+        <label>Turno<select #turno [value]="historialId() ?? ''" (change)="verHistorial(+turno.value || null)">
+          <option value="">Selecciona un turno</option>
+          @for (c of cierres(); track c.id) { <option [value]="c.id">Turno {{ c.id }} · {{ c.fechaApertura | date:'dd/MM/yyyy HH:mm' }}</option> }
+        </select></label>
+        @if (historialId()) {
+          @if (historialEstado() === 'listo') { <app-libro-caja [filas]="historial()"/> }
+          @else { <p>{{ historialEstado() === 'error' ? 'No se pudo cargar el turno.' : 'Cargando movimientos…' }}</p> }
+        }
+      </details>
+    }
+  </div>
+}
+
+@if (!loading() && !cargaFallida() && screen === 'usuarios') {
+  <section class="cn-workspace">
+    <nav class="segmented" aria-label="Vistas de usuarios y actividad">
+      <button (click)="vistaEquipo.set('usuarios')" [attr.aria-pressed]="vistaEquipo() === 'usuarios'">Usuarios · {{ usuarios().length }}</button>
+      <button (click)="vistaEquipo.set('actividad')" [attr.aria-pressed]="vistaEquipo() === 'actividad'">Actividad reciente</button>
+    </nav>
+    @if (vistaEquipo() === 'usuarios') {
+      <section class="cn-directory">
+        <header><h2>Directorio de usuarios</h2><input #busca type="search" aria-label="Buscar usuarios" placeholder="Nombre, correo o perfil" [value]="consultaUsuario()" (input)="consultaUsuario.set(busca.value)"/></header>
+        <div class="cn-records">
+          @for (u of usuariosVisibles(); track u.id) {
+            <article class="cn-record"><span class="cn-avatar" aria-hidden="true">{{ iniciales(u.firstName + ' ' + u.lastName) }}</span>
+              <div class="cn-person"><h3>{{ u.firstName }} {{ u.lastName }}</h3><span>{{ u.email }}</span></div>
+              <div class="cn-tags">@for (rol of u.roles; track rol) { <span [class.admin]="rol === 'ROLE_ADMIN'">{{ perfiles[rol] ?? rol }}</span> }</div>
+            </article>
+          } @empty { <p>No se encontraron usuarios.</p> }
+        </div>
+      </section>
+    } @else {
+      <section class="cn-directory"><header><h2>Registro de actividad</h2>
+        <select #seleccion aria-label="Filtrar actividad por módulo" [value]="modulo()" (change)="modulo.set(seleccion.value)">
+          <option value="">Todos los módulos</option>
+          @for (m of modulos(); track m) { <option [value]="m">{{ textoEvento(m) }}</option> }
+        </select></header>
+        <div class="cn-timeline">
+          @for (e of eventosVisibles(); track e.id) {
+            <details><summary><span class="cn-event"><strong>{{ textoEvento(e.accion) }}</strong><small>{{ textoEvento(e.modulo) }} · {{ e.usuario }}</small></span>
+              <time>{{ e.fechaHora | date:'dd/MM/yyyy · HH:mm' }}</time></summary>
+              <p>{{ e.detalles || 'Sin detalle adicional.' }}</p></details>
+          } @empty { <p>Sin actividad para este módulo.</p> }
+        </div>
       </section>
     }
-    <section class="panel">
-      <h2>Últimos movimientos</h2>
-      <div class="item-list">
-        @for (movimiento of movimientos(); track movimiento.id) {
-          <article class="list-item">
-            <div>
-              <strong>{{ movimiento.motivo }}</strong>
-              <p>
-                {{ movimiento.fechaHora | date: 'dd/MM HH:mm' }} ·
-                {{ movimiento.usuarioResponsable }}
-              </p>
-            </div>
-            <app-status-badge
-              [label]="movimiento.tipoMovimiento"
-              [tone]="movimiento.tipoMovimiento === 'INGRESO' ? 'success' : 'danger'"
-            />
-          </article>
-        } @empty {
-          <p>Aún no se registraron movimientos.</p>
-        }
-      </div>
-    </section>
-  </section>
-}
-
-@if (!loading() && screen === 'usuarios') {
-  <section class="admin-grid">
-    <section class="panel">
-      <h2>Usuarios</h2>
-      <div class="item-list">
-        @for (usuario of usuarios(); track usuario.id) {
-          <article class="list-item">
-            <div>
-              <strong>{{ usuario.firstName }} {{ usuario.lastName }}</strong>
-              <p>{{ usuario.email }}</p>
-            </div>
-            <span class="roles">{{ usuario.roles.join(', ') }}</span>
-          </article>
-        }
-      </div>
-    </section>
-    <section class="panel">
-      <h2>Actividad reciente</h2>
-      <div class="item-list">
-        @for (evento of actividad(); track evento.id) {
-          <article class="audit">
-            <strong>{{ evento.accion }}</strong>
-            <p>{{ evento.modulo }} · {{ evento.usuario }}</p>
-            <small>{{ evento.fechaHora | date: 'dd/MM/yyyy HH:mm' }}</small>
-          </article>
-        } @empty {
-          <p>Sin actividades registradas.</p>
-        }
-      </div>
-    </section>
   </section>
 }

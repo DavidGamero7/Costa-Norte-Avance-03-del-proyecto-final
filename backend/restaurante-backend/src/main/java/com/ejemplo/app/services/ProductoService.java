@@ -1,6 +1,13 @@
 package com.ejemplo.app.services;
 
 import com.ejemplo.app.models.Producto;
+import com.ejemplo.app.models.ProductoFoto;
+import com.ejemplo.app.dto.EdicionProducto;
+import com.ejemplo.app.exceptions.BusinessRuleException;
+import com.ejemplo.app.exceptions.ResourceNotFoundException;
+import com.ejemplo.app.repositories.ProductoFotoRepository;
+import java.util.Objects;
+import java.util.UUID;
 import com.ejemplo.app.repositories.ProductoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +22,7 @@ public class ProductoService {
 
     private final ProductoRepository productoRepository;
     private final AuditoriaService auditoriaService;
+    private final ProductoFotoRepository fotos;
 
     @Transactional(readOnly = true)
     public List<Producto> listarTodos() {
@@ -43,6 +51,41 @@ public class ProductoService {
                 "Producto: " + guardado.getNombre() + " (ID: " + guardado.getId() + ", Precio: S/ " + guardado.getPrecio() + ")"
         );
         return guardado;
+    }
+
+    @Transactional
+    public Producto editar(Long id, EdicionProducto edicion, byte[] imagen, String usuario) {
+        var producto = productoRepository.findWithLockById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado."));
+        var original = edicion.original();
+        var nuevo = edicion.nuevo();
+        if (nuevo.precio().compareTo(original.precio()) != 0) {
+            comprobar(producto.getPrecio().compareTo(original.precio()) == 0);
+            producto.setPrecio(nuevo.precio());
+        }
+        if (nuevo.stock().compareTo(original.stock()) != 0) {
+            comprobar(producto.getStock() == original.stock().intValueExact());
+            producto.setStock(nuevo.stock().intValueExact());
+        }
+        if (!Objects.equals(texto(nuevo.descripcion()), texto(original.descripcion()))) {
+            comprobar(Objects.equals(texto(producto.getDescripcion()), texto(original.descripcion())));
+            producto.setDescripcion(texto(nuevo.descripcion()));
+        }
+        if (imagen != null) {
+            comprobar(Objects.equals(producto.getImagenUrl(), edicion.fotoOriginal()));
+            String version = UUID.randomUUID().toString();
+            fotos.save(new ProductoFoto(id, version, imagen));
+            producto.setImagenUrl("/images/productos/" + id + "/" + version + ".jpg");
+        }
+        return guardar(producto, usuario);
+    }
+
+    private static String texto(String valor) {
+        return valor == null ? "" : valor.strip();
+    }
+
+    private static void comprobar(boolean coincide) {
+        if (!coincide) throw new BusinessRuleException("Este campo cambió desde que abriste la ficha. Carga los valores actuales y revisa tu edición.");
     }
 
     @Transactional

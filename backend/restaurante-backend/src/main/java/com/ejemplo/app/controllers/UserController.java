@@ -1,13 +1,14 @@
 package com.ejemplo.app.controllers;
 
-import com.ejemplo.app.dto.AuthResponseDTO;
 import com.ejemplo.app.dto.LoginRequestDTO;
 import com.ejemplo.app.dto.UserCreateRequestDTO;
 import com.ejemplo.app.dto.UserDTO;
 import com.ejemplo.app.dto.UserUpdateRequestDTO;
 import com.ejemplo.app.models.Pedido;
 import com.ejemplo.app.models.User;
-import com.ejemplo.app.security.JwtUtils;
+import com.ejemplo.app.security.SesionTurno;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.CacheControl;
 import com.ejemplo.app.services.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -29,12 +30,12 @@ import java.util.Map;
 public class UserController {
 
     private final UserService userService;
-    private final JwtUtils jwtUtils;
+    private final SesionTurno sesiones;
     private final PasswordEncoder passwordEncoder;
 
     @PostMapping(value = {"/user", "/api/users/login"})
     @Operation(summary = "Autenticar usuario y devolver token JWT")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO request) {
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO request, HttpServletRequest http) {
         String username = request.getUsername().trim();
         User usuario = buscarUsuarioParaLogin(username);
         if (usuario == null || !passwordCoincide(request.getPassword(), usuario.getPassword())) {
@@ -50,7 +51,9 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body(Map.of("error", "El usuario no tiene un rol de acceso asignado."));
         }
-        return ResponseEntity.ok(new AuthResponseDTO(usuario.getEmail(), jwtUtils.getJWTToken(usuario.getEmail(), roles), roles));
+        String id = "web".equals(http.getHeader("X-Costa-Norte-Sesion"))
+                ? sesiones.iniciar(http, usuario.getId()) : null;
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(sesiones.emitir(usuario, id));
     }
 
     @PostMapping("/api/users")

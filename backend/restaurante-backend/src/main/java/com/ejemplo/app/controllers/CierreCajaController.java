@@ -1,19 +1,23 @@
 package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.dto.ArqueoCajaDTO;
+import com.ejemplo.app.dto.ApunteCaja;
+import com.ejemplo.app.services.LibroCajaService;
+import java.time.LocalDate;
+import com.ejemplo.app.dto.AperturaCajaRequestDTO;
+import com.ejemplo.app.dto.CierreCajaRequestDTO;
 import com.ejemplo.app.models.CierreCaja;
 import com.ejemplo.app.services.CierreCajaService;
 import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/cierre-caja")
@@ -24,6 +28,18 @@ public class CierreCajaController {
 
     private final CierreCajaService cierreCajaService;
     private final UsuarioActual usuarioActual;
+
+    private final LibroCajaService libro;
+
+    @GetMapping("/{id}/movimientos")
+    public List<ApunteCaja> movimientos(@PathVariable Long id) {
+        return libro.turno(id);
+    }
+
+    @GetMapping("/reporte")
+    public List<ApunteCaja> reporte(@RequestParam LocalDate fecha) {
+        return libro.dia(fecha);
+    }
 
     @GetMapping
     @Operation(summary = "Listar histórico de cierres de caja")
@@ -39,12 +55,18 @@ public class CierreCajaController {
                 .orElse(ResponseEntity.noContent().build());
     }
 
+    @GetMapping("/estado")
+    public boolean estaAbierta() {
+        return cierreCajaService.obtenerCajaAbierta().isPresent();
+    }
+
     @PostMapping("/abrir")
     @Operation(summary = "Abrir turno de caja con monto inicial")
-    public ResponseEntity<?> abrirCaja(@RequestBody Map<String, Object> request) {
-        BigDecimal montoInicial = new BigDecimal(request.get("montoInicial").toString());
-        String observaciones = (String) request.getOrDefault("observaciones", "Apertura turno regular");
-        CierreCaja abierta = cierreCajaService.abrirCaja(montoInicial, usuarioActual.email(), observaciones);
+    public ResponseEntity<CierreCaja> abrirCaja(@Valid @RequestBody AperturaCajaRequestDTO request) {
+        String observaciones = request.observaciones() == null || request.observaciones().isBlank()
+                ? "Apertura turno regular"
+                : request.observaciones();
+        CierreCaja abierta = cierreCajaService.abrirCaja(request.montoInicial(), usuarioActual.email(), observaciones);
         return ResponseEntity.status(HttpStatus.CREATED).body(abierta);
     }
 
@@ -52,11 +74,12 @@ public class CierreCajaController {
     @Operation(summary = "Cerrar turno de caja y generar arqueo")
     public ResponseEntity<?> cerrarCaja(
             @PathVariable Long id,
-            @RequestBody Map<String, Object> request
+            @Valid @RequestBody CierreCajaRequestDTO request
     ) {
-        BigDecimal montoFinal = new BigDecimal(request.get("montoFinal").toString());
-        String observaciones = (String) request.getOrDefault("observaciones", "Cierre conforme");
-        CierreCaja cerrada = cierreCajaService.cerrarCaja(id, montoFinal, usuarioActual.email(), observaciones);
+        String observaciones = request.observaciones() == null || request.observaciones().isBlank()
+                ? "Cierre conforme"
+                : request.observaciones();
+        CierreCaja cerrada = cierreCajaService.cerrarCaja(id, request.montoFinal(), usuarioActual.email(), observaciones);
         return ResponseEntity.ok(cerrada);
     }
 

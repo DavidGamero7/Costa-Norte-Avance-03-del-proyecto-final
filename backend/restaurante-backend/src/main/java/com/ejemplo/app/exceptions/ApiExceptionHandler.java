@@ -44,6 +44,16 @@ public class ApiExceptionHandler {
         return build(HttpStatus.CONFLICT, exception.getMessage(), Map.of());
     }
 
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiErrorDTO> fotoGrande() {
+        return build(HttpStatus.PAYLOAD_TOO_LARGE, "La foto supera los 5 MB.", Map.of());
+    }
+
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<ApiErrorDTO> estado(org.springframework.web.server.ResponseStatusException e) {
+        return build(HttpStatus.valueOf(e.getStatusCode().value()), e.getReason(), Map.of());
+    }
+
     private ResponseEntity<ApiErrorDTO> build(HttpStatus status, String message, Map<String, String> fields) {
         return ResponseEntity.status(status).body(new ApiErrorDTO(
                 LocalDateTime.now(), status.value(), status.getReasonPhrase(), message, fields));

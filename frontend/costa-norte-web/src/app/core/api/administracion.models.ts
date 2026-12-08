@@ -48,14 +48,15 @@ export interface CierreCaja {
   usuarioResponsable: string;
   observaciones?: string;
 }
-export interface MovimientoCaja {
+export interface ApunteCaja {
   id: number;
-  tipoMovimiento: 'INGRESO' | 'EGRESO';
+  turno: number;
+  tipo: 'VENTA' | 'INGRESO' | 'EGRESO';
+  concepto: string;
+  medio: string | null;
   monto: number;
-  motivo: string;
-  metodoPago: string;
-  fechaHora: string;
-  usuarioResponsable: string;
+  fechaHora: string | null;
+  responsable: string | null;
 }
 export interface ArqueoCaja {
   cierreCajaId: number;

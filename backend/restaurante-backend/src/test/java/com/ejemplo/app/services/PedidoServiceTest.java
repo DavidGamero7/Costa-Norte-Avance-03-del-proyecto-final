@@ -64,7 +64,7 @@ class PedidoServiceTest {
         Pedido pedido = pedidoConDetalle(Pedido.EstadoPedido.PENDIENTE);
         mesa.setEstado(Mesa.EstadoMesa.OCUPADA);
         producto.setStock(8);
-        when(pedidoRepository.findById(1L)).thenReturn(Optional.of(pedido));
+        when(pedidoRepository.findLockedById(1L)).thenReturn(Optional.of(pedido));
         when(productoRepository.findWithLockById(10L)).thenReturn(Optional.of(producto));
         when(mesaRepository.findById(4L)).thenReturn(Optional.of(mesa));
         when(pedidoRepository.save(any(Pedido.class))).thenAnswer(call -> call.getArgument(0));

@@ -1,0 +1,26 @@
+<div class="toolbar">
+  <nav class="segmented" aria-label="Categorías de la carta">
+    <button type="button" [attr.aria-pressed]="categoria() === null" (click)="categoria.set(null)">Todos</button>
+    @for (c of categorias(); track c.id) {
+      <button type="button" [attr.aria-pressed]="categoria() === c.id" (click)="categoria.set(c.id)">{{ c.nombre }}</button>
+    }
+  </nav>
+  <input #buscar type="search" aria-label="Buscar en la carta" placeholder="Buscar plato o bebida" [value]="consulta()" (input)="consulta.set(buscar.value)"/>
+</div>
+<div class="cards">
+  @for (p of visibles(); track p.id) {
+    <article class="food" [class.agotado]="!p.disponible || p.stock < 1">
+      <div class="photo">
+        @if (p.imagenUrl && !fallidas().has(p.imagenUrl)) {
+          <img [src]="p.imagenUrl" [alt]="p.nombre" loading="lazy" (error)="imagenFallida(p.imagenUrl)"/>
+        } @else { <span>Foto pendiente</span> }
+      </div>
+      <div class="body"><div class="category">{{ p.categoria?.nombre || 'Sin categoría' }}</div><h2>{{ p.nombre }}</h2>
+        @if (p.descripcion) { <p>{{ p.descripcion }}</p> }
+        <footer><strong>{{ p.precio | currency:'PEN':'S/ ' }}</strong><small>{{ !p.disponible || p.stock < 1 ? 'Agotado' : p.stock + ' en stock' }}</small></footer>
+        @if (paraPedido()) { <app-ui-button [disabled]="!p.disponible || p.stock < 1" (click)="agregar.emit(p)">{{ !p.disponible || p.stock < 1 ? 'Agotado' : 'Agregar' }}</app-ui-button> }
+        @else { <app-ui-button variant="secondary" (click)="editar.emit(p)">Editar producto</app-ui-button> }
+      </div>
+    </article>
+  } @empty { <p class="empty">No hay productos que coincidan con esta selección.</p> }
+</div>

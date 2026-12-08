@@ -13,13 +13,16 @@ export class OperacionService {
     return this.http.get<Mesa[]>(`${API_URL}/api/mesas`);
   }
   mozos() {
-    return this.http.get<Mozo[]>(`${API_URL}/api/mozos`);
+    return this.http.get<Pick<Mozo, 'id' | 'nombre'>[]>(`${API_URL}/api/mozos/activos`);
   }
   clientes() {
     return this.http.get<Cliente[]>(`${API_URL}/api/clientes`);
   }
   pedidos() {
     return this.http.get<Pedido[]>(`${API_URL}/api/pedidos`);
+  }
+  cajaAbierta() {
+    return this.http.get<boolean>(`${API_URL}/api/cierre-caja/estado`);
   }
   crearPedido(body: PedidoRequest) {
     return this.http.post<Pedido>(`${API_URL}/api/pedidos`, body);

@@ -20,3 +20,7 @@ span {
   color: var(--cn-muted);
   max-width: 44rem;
 }
+
+:host{display:block;margin-bottom:1rem}
+h1{font:600 clamp(1.65rem,3vw,2.4rem)/1.12 "Segoe UI",sans-serif;letter-spacing:-.048em}
+span{font-size:.95rem}

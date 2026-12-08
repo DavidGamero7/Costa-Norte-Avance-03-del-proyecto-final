@@ -8,7 +8,7 @@ import {
   Auditoria,
   CierreCaja,
   CierreCajaRequest,
-  MovimientoCaja,
+  ApunteCaja,
   MovimientoCajaRequest,
   MozoCreateRequest,
   ProductoCreateRequest,
@@ -31,6 +31,12 @@ export class AdministracionService {
   productos() {
     return this.http.get<Producto[]>(`${API_URL}/api/productos`);
   }
+  producto(id: number) {
+    return this.http.get<Producto>(`${API_URL}/api/productos/${id}`);
+  }
+  editarProducto(id: number, cambios: FormData) {
+    return this.http.put<Producto>(`${API_URL}/api/productos/${id}/edicion`, cambios);
+  }
   crearProducto(body: ProductoCreateRequest) {
     return this.http.post<Producto>(`${API_URL}/api/productos`, body);
   }
@@ -46,11 +52,14 @@ export class AdministracionService {
   cerrarCaja(id: number, body: CierreCajaRequest) {
     return this.http.post<CierreCaja>(`${API_URL}/api/cierre-caja/${id}/cerrar`, body);
   }
-  movimientos() {
-    return this.http.get<MovimientoCaja[]>(`${API_URL}/api/movimientos-caja`);
+  movimientosDeTurno(id: number) {
+    return this.http.get<ApunteCaja[]>(`${API_URL}/api/cierre-caja/${id}/movimientos`);
+  }
+  reporteDiario(fecha: string) {
+    return this.http.get<ApunteCaja[]>(`${API_URL}/api/cierre-caja/reporte`, { params: { fecha } });
   }
   crearMovimiento(body: MovimientoCajaRequest) {
-    return this.http.post<MovimientoCaja>(`${API_URL}/api/movimientos-caja`, body);
+    return this.http.post<unknown>(`${API_URL}/api/movimientos-caja`, body);
   }
   arqueo(id: number) {
     return this.http.get<ArqueoCaja>(`${API_URL}/api/cierre-caja/${id}/arqueo`);

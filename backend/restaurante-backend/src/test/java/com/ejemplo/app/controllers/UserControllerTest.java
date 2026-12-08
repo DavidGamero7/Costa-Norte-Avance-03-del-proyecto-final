@@ -5,7 +5,8 @@ import com.ejemplo.app.dto.LoginRequestDTO;
 import com.ejemplo.app.dto.UserCreateRequestDTO;
 import com.ejemplo.app.dto.UserDTO;
 import com.ejemplo.app.models.User;
-import com.ejemplo.app.security.JwtUtils;
+import com.ejemplo.app.security.SesionTurno;
+import org.springframework.mock.web.MockHttpServletRequest;
 import com.ejemplo.app.services.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,7 +31,7 @@ import static org.mockito.Mockito.verify;
 class UserControllerTest {
 
     @Mock private UserService userService;
-    @Mock private JwtUtils jwtUtils;
+    @Mock private SesionTurno sesiones;
     @Mock private PasswordEncoder passwordEncoder;
     @InjectMocks private UserController sut;
 
@@ -70,9 +71,9 @@ class UserControllerTest {
         User sebas = user(2L, "Sebas", "sebas@desweb.pe", "$2a$10$encoded");
         when(userService.buscarPorEmail("sebas")).thenReturn(sebas);
         when(passwordEncoder.matches("pwd", "$2a$10$encoded")).thenReturn(true);
-        when(jwtUtils.getJWTToken(eq("sebas@desweb.pe"), any())).thenReturn("Bearer fake-token");
+        when(sesiones.emitir(sebas, null)).thenReturn(new AuthResponseDTO(sebas.getEmail(), "Bearer fake-token", List.of("ROLE_USER"), null));
 
-        ResponseEntity<?> rawResponse = sut.login(new LoginRequestDTO("sebas", "pwd"));
+        ResponseEntity<?> rawResponse = sut.login(new LoginRequestDTO("sebas", "pwd"), new MockHttpServletRequest());
         AuthResponseDTO response = (AuthResponseDTO) rawResponse.getBody();
 
         assertEquals(HttpStatus.OK, rawResponse.getStatusCode());
@@ -80,7 +81,7 @@ class UserControllerTest {
         assertEquals("sebas@desweb.pe", response.getUser());
         assertEquals("Bearer fake-token", response.getToken());
         assertEquals(List.of("ROLE_USER"), response.getRoles());
-        verify(jwtUtils).getJWTToken("sebas@desweb.pe", List.of("ROLE_USER"));
+        verify(sesiones).emitir(sebas, null);
     }
 
     private User user(Long id, String firstName, String email, String password) {

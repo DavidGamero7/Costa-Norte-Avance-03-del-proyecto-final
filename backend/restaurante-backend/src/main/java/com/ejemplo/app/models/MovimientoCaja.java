@@ -1,5 +1,6 @@
 package com.ejemplo.app.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -24,6 +25,7 @@ public class MovimientoCaja {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cierre_caja_id")
+    @JsonIgnore
     private CierreCaja cierreCaja;
 
     @Enumerated(EnumType.STRING)

@@ -31,7 +31,7 @@ public class MovimientoCajaService {
 
     @Transactional
     public MovimientoCaja registrarMovimiento(MovimientoCaja mov, String usuario) {
-        CierreCaja cajaAbierta = cierreCajaRepository.findFirstByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA)
+        CierreCaja cajaAbierta = cierreCajaRepository.findFirstLockedByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA)
                 .orElseThrow(() -> new BusinessRuleException("No existe una caja abierta para registrar el movimiento."));
         if (mov.getCierreCaja() != null && mov.getCierreCaja().getId() != null
                 && !mov.getCierreCaja().getId().equals(cajaAbierta.getId())) {

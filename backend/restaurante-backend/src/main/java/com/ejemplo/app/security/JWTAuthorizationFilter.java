@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
  * 1. Comprueba la existencia del token (existeJWTToken).
  * 2. Si existe, lo desencripta y valida (validateToken).
  * 3. Si está OK, añade la configuración necesaria al contexto de Spring para autorizar la petición (setUpSpringAuthentication).
- * 4. Si el token expiró o es inválido, devuelve HTTP 403 Forbidden.
+ * 4. Si el token expiró o es inválido, devuelve HTTP 401.
  * Ref: Diapositiva 17, 18 y 19 del curso UTP (Victor Hugo Tapia).
  */
 @Component
@@ -53,12 +53,16 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
             } else {
                 SecurityContextHolder.clearContext();
             }
-            chain.doFilter(request, response);
         } catch (ExpiredJwtException | UnsupportedJwtException | MalformedJwtException | SignatureException
                  | IllegalArgumentException e) {
+            SecurityContextHolder.clearContext();
+            response.setHeader("WWW-Authenticate", "Bearer error=\"invalid_token\"");
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido o expirado.");
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write("{\"message\":\"La sesión de acceso ha vencido o es inválida.\"}");
+            return;
         }
+        chain.doFilter(request, response);
     }
 
     private Claims validateToken(HttpServletRequest request) {

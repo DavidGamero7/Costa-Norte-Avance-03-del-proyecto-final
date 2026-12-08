@@ -1,6 +1,10 @@
 package com.ejemplo.app.controllers;
 
 import com.ejemplo.app.models.Producto;
+import com.ejemplo.app.dto.EdicionProducto;
+import com.ejemplo.app.services.FotoCarta;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
 import com.ejemplo.app.services.ProductoService;
 import com.ejemplo.app.security.UsuarioActual;
 import io.swagger.v3.oas.annotations.Operation;
@@ -61,6 +65,12 @@ public class ProductoController {
             Producto actualizado = productoService.guardar(producto, usuarioActual.email());
             return ResponseEntity.ok(actualizado);
         }).orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping(value = "/{id}/edicion", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Producto editar(@PathVariable Long id, @Valid @RequestPart("cambios") EdicionProducto cambios,
+                          @RequestPart(value = "foto", required = false) MultipartFile foto) {
+        return productoService.editar(id, cambios, FotoCarta.preparar(foto), usuarioActual.email());
     }
 
     @DeleteMapping("/{id}")

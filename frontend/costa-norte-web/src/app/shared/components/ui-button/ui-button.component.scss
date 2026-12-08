@@ -45,3 +45,8 @@
   background: transparent;
   color: var(--cn-ocean);
 }
+
+.button{border-radius:.65rem;min-height:2.55rem;font-size:.87rem;font-weight:650;padding:.58rem .95rem}
+.button--primary{box-shadow:0 2px 4px #14332618}
+.button:active:not(:disabled){transform:translateY(1px) scale(.98)}
+.button:disabled{opacity:.64;box-shadow:none}

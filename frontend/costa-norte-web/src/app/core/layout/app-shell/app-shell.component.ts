@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
@@ -10,6 +10,9 @@ import { AuthService } from '../../auth/auth.service';
   styleUrl: './app-shell.component.scss',
 })
 export class AppShellComponent {
+  readonly menuAbierto = signal(false);
+  readonly fecha = new Intl.DateTimeFormat('es-PE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Lima' }).format(new Date());
+
   constructor(
     readonly auth: AuthService,
     private readonly router: Router,

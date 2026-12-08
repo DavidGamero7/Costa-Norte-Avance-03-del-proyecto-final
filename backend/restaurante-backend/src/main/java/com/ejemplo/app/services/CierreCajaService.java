@@ -69,7 +69,7 @@ public class CierreCajaService {
 
     @Transactional
     public CierreCaja cerrarCaja(Long id, BigDecimal montoFinal, String usuario, String observaciones) {
-        CierreCaja caja = cierreCajaRepository.findById(id)
+        CierreCaja caja = cierreCajaRepository.findLockedById(id)
                 .orElseThrow(() -> new BusinessRuleException("Caja no encontrada."));
 
         if (caja.getEstado() == CierreCaja.EstadoCierre.CERRADA) {
@@ -103,7 +103,7 @@ public class CierreCajaService {
 
     @Transactional
     public void registrarCobro(Pedido pedido, String metodoPago, String usuario) {
-        CierreCaja caja = obtenerCajaAbierta()
+        CierreCaja caja = cierreCajaRepository.findFirstLockedByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA)
                 .orElseThrow(() -> new BusinessRuleException("No existe una caja abierta para registrar el cobro."));
         if (pedido.getCierreCaja() != null) {
             throw new BusinessRuleException("El pedido ya está asociado a una caja.");
@@ -117,6 +117,8 @@ public class CierreCajaService {
             case "TARJETA" -> caja.setTotalTarjeta(caja.getTotalTarjeta().add(total));
             default -> caja.setTotalOtros(caja.getTotalOtros().add(total));
         }
+        pedido.setFechaCobro(LocalDateTime.now());
+        pedido.setCobradoPor(usuario);
         pedido.setMetodoPago(medio);
         pedido.setCierreCaja(caja);
 

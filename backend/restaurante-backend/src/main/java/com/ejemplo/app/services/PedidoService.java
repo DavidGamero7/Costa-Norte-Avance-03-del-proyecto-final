@@ -79,8 +79,15 @@ public class PedidoService {
 
     @Transactional
     public Pedido cambiarEstado(Long id, Pedido.EstadoPedido nuevoEstado, String metodoPago, String usuario) {
-        Pedido pedido = pedidoRepository.findById(id)
+        Pedido pedido = pedidoRepository.findLockedById(id)
                 .orElseThrow(() -> new BusinessRuleException("Pedido no encontrado con ID: " + id));
+        if (pedido.getEstado() == nuevoEstado) {
+            if (nuevoEstado == Pedido.EstadoPedido.COBRADO
+                    && (metodoPago == null || !metodoPago.trim().equalsIgnoreCase(pedido.getMetodoPago()))) {
+                throw new BusinessRuleException("Este pedido ya fue cobrado con " + pedido.getMetodoPago() + ".");
+            }
+            return pedido;
+        }
         validarTransicion(pedido.getEstado(), nuevoEstado);
 
         pedido.setEstado(nuevoEstado);
@@ -115,7 +122,7 @@ public class PedidoService {
 
     @Transactional
     public boolean eliminar(Long id, String usuario) {
-        return pedidoRepository.findById(id).map(p -> {
+        return pedidoRepository.findLockedById(id).map(p -> {
             if (p.getEstado() != Pedido.EstadoPedido.PENDIENTE && p.getEstado() != Pedido.EstadoPedido.CANCELADO) {
                 throw new BusinessRuleException("Solo se puede eliminar un pedido pendiente o cancelado.");
             }

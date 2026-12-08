@@ -182,3 +182,8 @@ small {
     display: none;
   }
 }
+
+.story-panel{isolation:isolate;background:linear-gradient(180deg,#10291da8 0%,#10291d15 45%,#0b281edb 100%),url('/images/menu/ceviche-mixto.png') center/cover}
+.story-panel::after{display:none}.brand span{background:#275f49}.access-panel{background:var(--cn-page)}
+.access-card{background:white;border:1px solid var(--cn-border);border-radius:1.2rem;padding:clamp(1.5rem,3vw,2.75rem);box-shadow:0 10px 35px #16332609}
+@media(max-width:820px){.story-panel{min-height:12rem}.story-copy h1{font-size:1.8rem}.access-panel{align-items:start}.login-page{grid-template-rows:auto 1fr}}

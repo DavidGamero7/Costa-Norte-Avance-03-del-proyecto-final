@@ -20,7 +20,7 @@ export const routes: Routes = [
     path: 'administracion',
     component: AppShellComponent,
     canActivate: [authGuard, roleGuard],
-    data: { roles: ['ROLE_ADMIN'] },
+    data: { roles: ['ROLE_ADMIN', 'ROLE_CAJA'] },
     loadChildren: () =>
       import('./features/administracion/administracion.routes').then(
         (routes) => routes.ADMINISTRACION_ROUTES,

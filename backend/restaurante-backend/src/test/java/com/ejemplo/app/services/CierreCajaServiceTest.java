@@ -31,7 +31,7 @@ class CierreCajaServiceTest {
     void registrarCobro_asociaPedidoYActualizaTotalPorMedioPago() {
         CierreCaja caja = caja();
         Pedido pedido = Pedido.builder().numeroPedido("PED-10").total(new BigDecimal("50.00")).build();
-        when(cierreCajaRepository.findFirstByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA))
+        when(cierreCajaRepository.findFirstLockedByEstadoOrderByFechaAperturaDesc(CierreCaja.EstadoCierre.ABIERTA))
                 .thenReturn(Optional.of(caja));
 
         sut.registrarCobro(pedido, "EFECTIVO", "admin@costanorte.pe");

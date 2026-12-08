@@ -15,4 +15,5 @@ public class AuthResponseDTO {
     private String user;
     private String token;
     private List<String> roles;
+    private String sesionId;
 }

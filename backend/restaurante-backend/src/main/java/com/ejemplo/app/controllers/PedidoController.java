@@ -53,8 +53,12 @@ public class PedidoController {
     public ResponseEntity<Pedido> cambiarEstado(
             @PathVariable Long id,
             @RequestParam Pedido.EstadoPedido estado,
-            @RequestParam(required = false) String metodoPago
+            @RequestParam(required = false) String metodoPago,
+            jakarta.servlet.http.HttpServletRequest request
     ) {
+        if (estado == Pedido.EstadoPedido.COBRADO && !request.isUserInRole("ADMIN") && !request.isUserInRole("CAJA")) {
+            throw new org.springframework.security.access.AccessDeniedException("El cobro requiere un perfil de caja.");
+        }
         return ResponseEntity.ok(pedidoService.cambiarEstado(id, estado, metodoPago, usuarioActual.email()));
     }
 

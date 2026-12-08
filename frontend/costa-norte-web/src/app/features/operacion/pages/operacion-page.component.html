@@ -1,5 +1,7 @@
 @if (loading()) {
   <div class="state">Cargando operación Costa Norte…</div>
+} @else if (cargaFallida()) {
+  <div class="error" role="alert">{{ error() }} <button type="button" class="text-button" (click)="refresh()">Reintentar carga</button></div>
 } @else {
   @if (error(); as message) {
     <div class="error">{{ message }}</div>
@@ -11,31 +13,7 @@
         description="Selecciona productos y registra pedidos directamente en cocina."
       />
       <section class="order-layout">
-        <div class="product-grid">
-          @for (product of products(); track product.id) {
-            <article
-              class="product-card"
-              [class.sold-out]="!product.disponible || product.stock === 0"
-            >
-              <div class="product-image">
-                <img [src]="productImage(product)" [alt]="product.nombre" />
-                <span>{{ product.categoria?.nombre || 'Especialidad Costa Norte' }}</span>
-              </div>
-              <div class="product-content">
-                <div class="product-title">
-                  <h3>{{ product.nombre }}</h3>
-                  <span>Casa</span>
-                </div>
-                <p>{{ product.descripcion || 'Preparación de la casa' }}</p>
-                <small>Stock: {{ product.stock }}</small>
-              </div>
-              <strong>{{ product.precio | currency: 'PEN' : 'S/ ' }}</strong>
-              <app-ui-button (click)="add(product)">Agregar</app-ui-button>
-            </article>
-          } @empty {
-            <div class="state">No hay productos disponibles.</div>
-          }
-        </div>
+        <app-catalogo [productos]="products()" [paraPedido]="true" (agregar)="add($event)"/>
         <aside class="cart">
           <h2>
             Nueva comanda <span>{{ cart().length }} items</span>
@@ -66,7 +44,7 @@
               >Mozo<select formControlName="mozoId">
                 <option [ngValue]="0">Selecciona responsable</option>
                 @for (waiter of waiters(); track waiter.id) {
-                  <option [ngValue]="waiter.id">{{ waiter.nombre }} {{ waiter.apellido }}</option>
+                  <option [ngValue]="waiter.id">{{ waiter.nombre }}</option>
                 }
               </select></label
             >
@@ -91,6 +69,10 @@
                 ><strong>{{
                   item.producto.precio * item.cantidad | currency: 'PEN' : 'S/ '
                 }}</strong>
+                <label class="kitchen-note">Nota para cocina (opcional)
+                  <input #nota maxlength="255" [value]="item.notas ?? ''"
+                    (input)="setKitchenNote(item.producto.id, nota.value)" />
+                </label>
               </div>
             } @empty {
               <p>La comanda está vacía.</p>
@@ -99,8 +81,8 @@
           <footer>
             <span>Total</span><strong>{{ total() | currency: 'PEN' : 'S/ ' }}</strong>
           </footer>
-          <app-ui-button (click)="submitOrder()">{{
-            saving() ? 'Registrando…' : 'Enviar a cocina'
+          <app-ui-button [disabled]="saving()" (click)="submitOrder()">{{
+            saving() ? 'Registrando…' : 'Registrar comanda'
           }}</app-ui-button>
         </aside>
       </section>
@@ -110,52 +92,94 @@
         title="Salón y mesas"
         description="Consulta disponibilidad y organiza la atención del turno."
       />
-      <section class="table-grid">
-        @for (table of tables(); track table.id) {
-          <article class="table-card">
-            <app-status-badge [label]="table.estado" [tone]="tone(table.estado)" />
-            <h2>{{ table.numero }}</h2>
-            <p>{{ table.ubicacion }} · {{ table.capacidad }} personas</p>
-            <label
-              >Estado<select [value]="table.estado" (change)="updateTable(table, $event)">
-                <option value="LIBRE">Libre</option>
-                <option value="OCUPADA">Ocupada</option>
-                <option value="RESERVADA">Reservada</option>
-                <option value="MANTENIMIENTO">Mantenimiento</option>
-              </select></label
-            >
-          </article>
-        } @empty {
-          <div class="state">No hay mesas configuradas.</div>
-        }
-      </section>
+      <nav class="segmented" aria-label="Filtrar mesas por estado">
+        <button (click)="filtroMesa.set('')" [attr.aria-pressed]="!filtroMesa()">Todas · {{ tables().length }}</button>
+        @for (e of estados; track e) { <button (click)="filtroMesa.set(e)" [attr.aria-pressed]="filtroMesa() === e">{{ estadosMesa[e] }}</button> }
+      </nav>
+      <span class="mesa-aviso" role="status">{{ avisoMesa() }}</span>
+      @for (zona of zonas(); track zona.nombre) {
+        <section class="sala-zona"><h2>{{ zona.nombre }} <small>{{ zona.mesas.length }} {{ zona.mesas.length === 1 ? 'mesa' : 'mesas' }}</small></h2>
+          <div class="sala-grid">@for (m of zona.mesas; track m.id) {
+            <article class="sala-mesa" [attr.data-estado]="m.estado">
+              <div class="sala-cabeza"><span class="mesa-estado">{{ estadosMesa[m.estado] }}</span><small>{{ m.capacidad }} personas</small></div>
+              <h3 class="mesa-plano">{{ m.numero }}</h3>
+              <label>Estado de la mesa
+                <select [value]="m.estado" [disabled]="mesaPendiente() !== null" (change)="updateTable(m, $event)">
+                  @for (e of estados; track e) { <option [value]="e">{{ estadosMesa[e] }}</option> }
+                </select>
+              </label>
+            </article>
+          }</div>
+        </section>
+      } @empty { <div class="state">No hay mesas con este estado.</div> }
     }
     @case ('pedidos') {
       <app-page-header
         title="Pedidos y cocina"
-        description="Da seguimiento al estado de cada comanda en tiempo real."
+        description="Los pedidos activos más antiguos aparecen primero."
       />
+      <p class="cash-status" aria-live="polite">
+        @if (cashOpen() === false) {
+          Caja cerrada. Un cajero o administrador debe abrir la jornada para habilitar el cobro.
+        } @else if (cashOpen()) { Caja abierta para cobros. }
+        @else { Estado de caja por confirmar. }
+        <button type="button" [disabled]="updatingOrderId() !== null" (click)="refresh()">Actualizar</button>
+      </p>
+      <nav class="segmented" aria-label="Filtrar pedidos">
+        @for (opcion of filtros; track opcion.valor) {
+          <button type="button" [attr.aria-pressed]="filtro() === opcion.valor" (click)="filtro.set(opcion.valor)">{{ opcion.nombre }}</button>
+        }
+      </nav>
       <section class="orders-list">
-        @for (order of orders(); track order.id) {
+        @for (order of pedidosVisibles(); track order.id) {
           <article>
             <div>
-              <app-status-badge [label]="order.estado" [tone]="tone(order.estado)" />
+              <app-status-badge [label]="order.estado.replace('_', ' ')" [tone]="tone(order.estado)" />
               <h2>{{ order.numeroPedido }}</h2>
               <p>
                 {{ order.mesa?.numero || order.tipoPedido }} ·
                 {{ order.mozo?.nombre || 'Sin mozo' }} · {{ order.cliente || 'Cliente general' }}
               </p>
               <small>{{ order.fechaHora | date: 'short' }}</small>
+              <ul aria-label="Platos de la comanda">
+                @for (line of order.detalles; track $index) {
+                  <li><strong>{{ line.cantidad }} × {{ line.producto.nombre }}</strong>
+                    @if (line.notas) { <div>Nota de cocina · {{ line.notas }}</div> }
+                  </li>
+                } @empty { <li>Sin detalle registrado.</li> }
+              </ul>
             </div>
             <div class="order-total">
               <strong>{{ order.total | currency: 'PEN' : 'S/ ' }}</strong>
-              @if (order.estado !== 'COBRADO' && order.estado !== 'CANCELADO') {
-                <app-ui-button (click)="nextState(order)">Avanzar estado</app-ui-button>
+              @if (order.estado === 'SERVIDO') {
+                @if (!puedeCobrar()) { <small>Pendiente de cobro en caja</small> }
+                @else if (paymentOrderId() === order.id) {
+                  <label>Medio de pago
+                    <select [formControl]="paymentMethod">
+                      <option value="">Selecciona un medio</option>
+                      @for (method of paymentOptions; track method) {
+                        <option [value]="method">{{ method }}</option>
+                      }
+                    </select>
+                  </label>
+                  <app-ui-button [disabled]="!cashOpen() || paymentMethod.invalid || updatingOrderId() !== null" (click)="nextState(order)">
+                    Confirmar cobro de {{ order.total | currency: 'PEN' : 'S/ ' }}
+                  </app-ui-button>
+                  <app-ui-button variant="ghost" [disabled]="updatingOrderId() !== null" (click)="paymentOrderId.set(null)">Volver</app-ui-button>
+                } @else {
+                  <app-ui-button [disabled]="!cashOpen() || updatingOrderId() !== null" (click)="startPayment(order)">Cobrar pedido</app-ui-button>
+                }
+              } @else if (order.estado !== 'COBRADO' && order.estado !== 'CANCELADO') {
+                <app-ui-button [disabled]="updatingOrderId() !== null" (click)="nextState(order)">{{
+                  isUpdatingOrder(order) ? 'Actualizando…' : nextStateLabel(order)
+                }}</app-ui-button>
+              } @else if (order.metodoPago) {
+                <small>Medio de pago · {{ order.metodoPago }}</small>
               }
             </div>
           </article>
         } @empty {
-          <div class="state">No hay pedidos en curso.</div>
+          <div class="state">No hay pedidos en esta vista.</div>
         }
       </section>
     }
@@ -164,9 +188,9 @@
         title="Clientes"
         description="Registra y consulta clientes para una atención más ágil."
       />
-      <section class="clients-layout">
-        <form class="client-form" [formGroup]="clientForm" (ngSubmit)="createClient()">
-          <h2>Nuevo cliente</h2>
+      <section class="cn-workspace">
+        <details class="cn-entry"><summary>Nuevo cliente</summary>
+        <form class="client-form cn-entry-form" [formGroup]="clientForm" (ngSubmit)="createClient()">
           <label>Nombre<input formControlName="nombre" placeholder="Nombre o razón social" /></label
           ><label
             >Documento<select formControlName="tipoDocumento">
@@ -177,23 +201,18 @@
           ><label>Teléfono<input formControlName="telefono" /></label
           ><label>Correo<input formControlName="email" type="email" /></label
           ><app-ui-button type="submit">Registrar cliente</app-ui-button>
-        </form>
-        <div class="clients-list">
-          @for (client of clients(); track client.id) {
-            <article>
-              <span>{{ client.nombre.slice(0, 1) }}</span>
-              <div>
-                <h3>{{ client.nombre }}</h3>
-                <p>
-                  {{ client.numeroDocumento || 'Sin documento' }} ·
-                  {{ client.telefono || 'Sin teléfono' }}
-                </p>
-              </div>
+        </form></details>
+        <section class="cn-directory">
+          <header><h2>Directorio de clientes <small>{{ clients().length }}</small></h2>
+            <input #buscaCliente type="search" aria-label="Buscar clientes" placeholder="Nombre, documento o contacto" [value]="consultaCliente()" (input)="consultaCliente.set(buscaCliente.value)"/>
+          </header>
+          <div class="cn-records">@for (c of clientesVisibles(); track c.id) {
+            <article class="cn-record"><span class="cn-avatar" aria-hidden="true">{{ iniciales(c.nombre) }}</span>
+              <div class="cn-person"><h3>{{ c.nombre }}</h3><span>{{ c.numeroDocumento ? (c.tipoDocumento || 'Documento') + ' · ' + c.numeroDocumento : 'Sin documento' }}</span></div>
+              <div class="cn-contacto"><strong>{{ c.telefono || 'Sin teléfono' }}</strong><span>{{ c.email || 'Sin correo' }}</span></div>
             </article>
-          } @empty {
-            <div class="state">Aún no hay clientes registrados.</div>
-          }
-        </div>
+          } @empty { <p>No se encontraron clientes.</p> }</div>
+        </section>
       </section>
     }
   }

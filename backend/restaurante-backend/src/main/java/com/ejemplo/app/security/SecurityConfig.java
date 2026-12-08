@@ -30,6 +30,14 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterAfter(jwtAuthorizationFilter, UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, reason) -> {
+                    response.setHeader("WWW-Authenticate", "Bearer");
+                    response.setStatus(401);
+                }).accessDeniedHandler((request, response, reason) -> {
+                    response.setStatus(403);
+                    response.setContentType("application/json;charset=UTF-8");
+                    response.getWriter().write("{\"message\":\"Tu perfil no tiene permiso para esta acción.\"}");
+                }))
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
                         // Archivos y rutas públicas de la SPA Angular Costa Norte.
                         // La interfaz decide qué mostrar; la API valida el permiso real.
@@ -51,10 +59,12 @@ public class SecurityConfig {
                         ).permitAll()
 
                         // Endpoints públicos de autenticación, registro y documentación
-                        .requestMatchers(HttpMethod.POST, "/user", "/api/users").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/user", "/api/users", "/api/sesion/renovar", "/api/sesion/salir").permitAll()
                         .requestMatchers("/auth/**", "/api/users/login").permitAll()
                         .requestMatchers("/h2-console/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
 
+                        .requestMatchers(HttpMethod.GET, "/api/mozos/activos", "/api/cierre-caja/estado")
+                        .hasAnyRole("ADMIN", "MOZO", "CAJA", "USER")
                         // Administración y auditoría: solo administradores.
                         .requestMatchers("/admin/**", "/api/auditoria/**", "/api/users/**", "/api/mozos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/productos/**", "/api/categorias/**", "/api/mesas/**").hasRole("ADMIN")

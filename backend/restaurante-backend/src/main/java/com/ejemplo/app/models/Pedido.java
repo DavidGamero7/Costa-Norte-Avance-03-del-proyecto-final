@@ -1,5 +1,6 @@
 package com.ejemplo.app.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,10 +35,12 @@ public class Pedido {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id")
+    @JsonIgnore
     private User usuario;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cierre_caja_id")
+    @JsonIgnore
     private CierreCaja cierreCaja;
 
     @Column(length = 100)
@@ -67,6 +70,13 @@ public class Pedido {
 
     @Column(name = "metodo_pago", length = 30)
     private String metodoPago;
+
+    @Column(name = "fecha_cobro")
+    private LocalDateTime fechaCobro;
+
+    @Column(name = "cobrado_por", length = 100)
+    @JsonIgnore
+    private String cobradoPor;
 
     public void agregarDetalle(DetallePedido detalle) {
         detalles.add(detalle);
